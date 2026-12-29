@@ -16,6 +16,7 @@ Without `--config` the file is `/etc/unne/server.toml`. After a change restart t
 | `data_dir` | required | Folder for the database |
 | `public_url` | `https://<base_domain>` | Address of the website and the API: the base domain, or one name under it |
 | `web_root` | none | Folder with the website. Without it only the API works |
+| `updates_dir` | `updates` in `data_dir` | Folder with the [release for computers](/server/updates) |
 | `agent_address` | host of `public_url` and port of `listen.https` | Where computers connect, as `host:port`. Set it if they must use another name or port |
 
 ### `[listen]`

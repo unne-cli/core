@@ -37,6 +37,10 @@ echo '{"jsonrpc":"2.0","id":1,"method":"status"}' | nc -U ~/.config/unne/agent.s
 | `requests.replay` | `id` | RequestDetail of the new request |
 | `requests.clear` | | `{}` |
 | `remote_control.set` | `value`: `off`, `localhost` or `any_host` | Status |
+| `update.get` | | [Update](#types) |
+| `update.check` | | Update. Asks the server now |
+| `update.install` | | Update. Downloads, checks and installs. The connection breaks while the agent is replaced |
+| `update.set_auto` | `enabled` | Update. Needs the service, else `no_service` |
 | `subscribe` | | `{}`. [Notifications](#notifications) follow on this connection |
 | `shutdown` | | `{}`. The system starts the service again |
 
@@ -56,6 +60,7 @@ After `subscribe` the agent sends messages without an `id`:
 | `tunnel.changed` | Tunnel |
 | `tunnel.deleted` | `id` |
 | `request.changed` | RequestSummary, when a request starts and when it ends |
+| `update.changed` | Update |
 | `command.done` | `action`, `tunnel` (its name), `error`: the owner did this on the website |
 | `resync` | `{}`. Some messages were lost: read the lists again |
 
@@ -78,6 +83,20 @@ type Status = {
   remote_control: "off" | "localhost" | "any_host"
   base_domain: string | null    // null until the server has answered
   tcp_host: string | null
+}
+
+type Update = {
+  state: "none" | "available" | "downloading" | "ready" | "installing" | "failed"
+  // ready: downloaded, and waits for "unne update --apply" with an administrator's rights
+  current: string
+  version: string | null        // the new one
+  notes: { ru: string, en: string } | null
+  size: number | null           // bytes
+  downloaded: number
+  checked_at: string | null
+  error: { code: string, message: string } | null
+  automatic: boolean
+  installer: "service" | "admin" // service: no password is needed
 }
 
 type TunnelSpec = {
@@ -135,6 +154,6 @@ Mistakes in a call have the usual JSON-RPC codes. All others have the code `-320
 {"jsonrpc": "2.0", "id": 3, "error": {"code": -32000, "message": "Not found", "data": {"code": "not_found"}}}
 ```
 
-`not_found`, `name_taken`, `invalid`, `logged_out`, `server_unreachable`, `refused`, `not_replayable`, `io`.
+`not_found`, `name_taken`, `invalid`, `logged_out`, `server_unreachable`, `refused`, `not_replayable`, `no_service`, `io`.
 
-`error` in Status and Tunnel has the [codes of the server](/cli/error-codes).
+`error` in Status and Tunnel has the [codes of the server](/cli/error-codes), and in Update [these](/cli/error-codes#while-updating).

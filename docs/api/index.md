@@ -76,7 +76,8 @@ Needs no sign-in.
   "agent_address": "app.example.com:8443",
   "password_login": true,
   "oidc": {"name": "Company ID"},
-  "features": ["access", "webhooks", "remote_start", "protection", "notifications"],
+  "features": ["access", "webhooks", "remote_start", "protection", "notifications", "updates"],
+  "release": null,
   "accent_color": null,
   "accent_gradient": true
 }
@@ -88,7 +89,33 @@ Needs no sign-in.
 | `tcp_host` | A tunnel with a port is at `<tcp_host>:<port>` |
 | `agent_address` | Where computers connect |
 | `features` | Parts that this server has. Check here before you use them |
+| `release` | The [programs this server hands out](#programs-for-download), or `null` |
 | `oidc` | The [identity provider](/server/identity-provider), or `null` |
+
+### Programs for download
+
+`release` in the answer above, when the server [hands out a release](/server/updates):
+
+```json
+{
+  "version": "4.0.1",
+  "published_at": "2027-01-15T10:00:00Z",
+  "notes": {"ru": "", "en": "Fixes"},
+  "files": [
+    {
+      "kind": "cli",
+      "os": "windows",
+      "arch": "x86_64",
+      "name": "unne-cli-4.0.1-windows-x86_64.exe",
+      "size": 9437184,
+      "sha256": "…",
+      "url": "/updates/unne-cli-4.0.1-windows-x86_64.exe"
+    }
+  ]
+}
+```
+
+`kind` is `app` (the desktop app) or `cli`. `os` is `macos`, `windows` or `linux`. `arch` is `x86_64`, `aarch64` or `universal`. `url` is a path on the website. The signed list itself is at `/updates/release.json`, and its Ed25519 signature in base64 at `/updates/release.sig`.
 
 ## Signing in a device
 

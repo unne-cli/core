@@ -113,7 +113,7 @@ It prints the password once. Run it after the service has started, so that the d
 `/etc/nginx/conf.d/unne4.conf`:
 
 ```nginx
-map $http_upgrade $unne_connection {
+map $http_upgrade $unne4_connection {
     default upgrade;
     ''      '';
 }
@@ -138,7 +138,7 @@ server {
         proxy_set_header X-Forwarded-For $remote_addr;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection $unne_connection;
+        proxy_set_header Connection $unne4_connection;
         proxy_buffering off;
         proxy_request_buffering off;
         proxy_read_timeout 1h;
@@ -152,6 +152,7 @@ server {
         grpc_set_header X-Forwarded-Proto $scheme;
         grpc_read_timeout 1h;
         grpc_send_timeout 1h;
+        client_body_timeout 1h;
         grpc_socket_keepalive on;
     }
 }
@@ -221,7 +222,7 @@ rm -rf /opt/unne4/web && cp -r web /opt/unne4/
 systemctl start unne4
 ```
 
-The server is away for a few seconds. Computers reconnect by themselves and get their addresses back. If the database needs a change, the new version makes it on its first start.
+The server is away for a few seconds. Computers reconnect by themselves and get their addresses back. If the database needs a change, the new version makes it on its first start. Then [hand out the version](/server/updates) to computers.
 
 To go back, stop the service, put both copies back in place and start it again. Everything done after the update is lost then.
 

@@ -75,6 +75,8 @@ The log:
 
 `unne agent` runs the same background agent in a terminal, for example in a container. `UNNE_LOG=debug` makes it say more.
 
+The service can also [update UNNE](/cli/installation#updating) without asking for a password.
+
 ## Removing the service
 
 ```bash

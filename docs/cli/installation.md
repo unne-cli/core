@@ -47,13 +47,34 @@ Then [sign in](/cli/sign-in).
 
 ## Updating
 
-Replace the program with the new one. If the background service is installed, run this from the new version:
+```bash
+unne update            # look for a new version, ask, and install it
+unne update --check    # only look
+```
+
+`unne` gets new versions from the server it is signed in to, so whoever runs the server decides [when they appear](/server/updates). It installs only what is signed by UNNE and newer than itself.
+
+If the [background service](/cli/background) is installed, no password is needed. Otherwise `unne` asks for an administrator's rights; on Windows run `unne update` in a terminal opened as administrator. Tunnels are away for a few seconds and come back at the same addresses. If the new version does not start, the old one is put back.
+
+### Automatic updates
+
+They are **off** until you turn them on, on each computer. They need the background service:
+
+```bash
+unne update --auto on
+```
+
+The service looks for a new version every 6 hours. It installs one when no visitor is connected, or after 24 hours in any case. A version that failed is not tried again by itself.
+
+### By hand
+
+If the server offers no updates, replace the program with the new one. If the background service is installed, then run this from the new version:
 
 ```bash
 unne service install
 ```
 
-It updates the service and starts it again. The sign-in and the saved tunnels stay. `unne` does not check for new versions by itself.
+The sign-in and the saved tunnels stay.
 
 ## Removing
 

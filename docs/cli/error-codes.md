@@ -33,6 +33,17 @@ When an administrator changes the account, refused tunnels are tried again at on
 | `login_denied` | Someone pressed **Do not connect** on the website |
 | `login_expired` | The code was not typed within 10 minutes. Run `unne login` again |
 
+## While updating
+
+| Code | Meaning |
+| --- | --- |
+| `server_unreachable` | The server did not answer, or the download broke off |
+| `signature` | The release is not signed by UNNE |
+| `checksum` | The file is not the one that the release names |
+| `disk` | No space, or a file could not be written |
+| `install_failed` | The installation reported an error |
+| `rolled_back` | The new version did not start, and the old one is back |
+
 ## Common messages
 
 **`The background agent is not running`**: `status`, `start`, `stop`, `rm`, `remote-control` and `--background` need it. Run `unne service install`.

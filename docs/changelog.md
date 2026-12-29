@@ -14,6 +14,7 @@ A rewrite of the server and the command line. It does not work together with ver
 - **Address protection**: a password, a list of networks, a request limit.
 - **Sign-in with an identity provider** through OpenID Connect.
 - **Notifications** in Telegram or at your own address.
+- **Updates from your own server** with `unne update`, by themselves if you turn that on.
 - **New website** for administrators and clients in Russian, English and Uzbek.
 - **New [server API](/api/)** and a [local API of the agent](/api/agent).
 

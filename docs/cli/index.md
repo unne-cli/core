@@ -24,6 +24,7 @@ unne postgres                       # PostgreSQL on a port of the server
 | `unne stop <name>` | Stop a saved tunnel |
 | `unne rm <name>` | Delete a saved tunnel |
 | `unne remote-control <value>` | Let the [website start tunnels](/cli/remote-control) here: `off`, `localhost` or `any-host` |
+| `unne update` | [Look for a new version](/cli/installation#updating) and install it |
 | `unne service install` | Run the background agent as a system service |
 | `unne service uninstall` | Remove the service. Saved tunnels stay |
 | `unne agent` | Run the background agent in this terminal |

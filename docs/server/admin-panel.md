@@ -9,7 +9,7 @@ Press **Ctrl K** (**⌘ K** on a Mac) to find a tunnel, a client, an address or 
 | Page | |
 | --- | --- |
 | **My tunnels** | Open tunnels and tunnels saved on your computers, reserved addresses and [their protection](/server/addresses#protection). [Start a tunnel](/cli/remote-control) if the computer allows it |
-| **My devices** | Your computers. Connect one with a code, revoke one you no longer use |
+| **My devices** | Your computers, and the programs for download if the server [has them](/server/updates). Connect one with a code, revoke one you no longer use |
 | **Webhooks** | Your [webhooks](/server/webhooks) and the requests they took |
 | **Tunnel types** | What you may open, and what you can ask for |
 | **Account** | Your username, email, role, tunnel limit and types; language, light or dark look, password |

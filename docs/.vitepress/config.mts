@@ -57,6 +57,7 @@ const serverSidebar = [
       { text: 'Reserved Addresses', link: '/server/addresses' },
       { text: 'Webhooks', link: '/server/webhooks' },
       { text: 'Notifications', link: '/server/notifications' },
+      { text: 'Updates for Computers', link: '/server/updates' },
       { text: 'Error Pages', link: '/server/error-pages' },
     ],
   },
