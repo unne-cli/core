@@ -12,9 +12,10 @@ This installs `unns` on Linux behind nginx. If nothing else uses ports 80 and 44
 
 ## 1. Files
 
-Download `unne-linux-x86_64.tar.gz` from [GitHub Releases](https://github.com/unne-cli/core/releases). As root:
+As root:
 
 ```bash
+curl -fLO https://github.com/unne-cli/core/releases/download/v4.0.0/unne-linux-x86_64.tar.gz
 tar -xzf unne-linux-x86_64.tar.gz
 cd unne-linux-x86_64
 

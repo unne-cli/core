@@ -20,12 +20,17 @@ This repository holds the documentation and the releases.
 - Webhooks that are answered while your computer is off
 - Sign-in with your identity provider (OpenID Connect), notifications, and an API
 
+## Download
+
+[Version 4.0.0](https://github.com/unne-cli/core/releases/tag/v4.0.0): desktop app for macOS and Windows, command line and server for macOS, Windows and Linux.
+
 ## Documentation
 
 - [What is UNNE?](https://unne.site/guide/)
 - [Try it on one computer](https://unne.site/guide/try)
 - [Server installation](https://unne.site/server/installation)
 - [CLI installation](https://unne.site/cli/installation)
+- [Desktop app](https://unne.site/app/)
 - [Server API](https://unne.site/api/)
 
 ## Version 3

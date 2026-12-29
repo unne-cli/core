@@ -1,12 +1,12 @@
 # Installing the CLI
 
-Download the archive for your system from [GitHub Releases](https://github.com/unne-cli/core/releases) and unpack it.
+Download the archive for your system and unpack it. For a window instead of a terminal there is the [desktop app](/app/).
 
 | Archive | System |
 | --- | --- |
-| `unne-macos.tar.gz` | macOS, Apple silicon and Intel |
-| `unne-windows.zip` | Windows 10 or newer, 64-bit |
-| `unne-linux-x86_64.tar.gz` | Linux x86_64, any distribution |
+| [unne-macos.tar.gz](https://github.com/unne-cli/core/releases/download/v4.0.0/unne-macos.tar.gz) | macOS, Apple silicon and Intel |
+| [unne-windows.zip](https://github.com/unne-cli/core/releases/download/v4.0.0/unne-windows.zip) | Windows 10 or newer, 64-bit |
+| [unne-linux-x86_64.tar.gz](https://github.com/unne-cli/core/releases/download/v4.0.0/unne-linux-x86_64.tar.gz) | Linux x86_64, any distribution |
 
 The archive also holds `unns`, the server. You don't need it on a computer that only opens tunnels.
 
