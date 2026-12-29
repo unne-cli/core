@@ -23,6 +23,7 @@ echo '{"jsonrpc":"2.0","id":1,"method":"status"}' | nc -U ~/.config/unne/agent.s
 | `status` | | [Status](#types) |
 | `login.start` | `server?`, `ca_file?` | `user_code`, `verification_url`, `expires_in`. The agent then waits for the approval by itself |
 | `login.cancel` | | `{}` |
+| `reconnect` | | Status. Tries to connect now instead of at `retry_at`, also when `rejected` |
 | `logout` | | Status |
 | `account` | | The [User](/api/objects#user) with `addresses` and `access_requests` |
 | `access.request` | `protocol`, `reason?` | [AccessRequest](/api/objects#accessrequest) |

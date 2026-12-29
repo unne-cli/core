@@ -1,6 +1,6 @@
 # Identity Provider
 
-People can sign in to the website with accounts they already have, through any provider that speaks **OpenID Connect**, such as Keycloak, Authentik or your company's own. The app and `unne login` use the website, so this covers them too.
+People can sign in to the website with accounts they already have, through a provider that speaks **OpenID Connect**. The app and `unne login` use the website, so this covers them too.
 
 ## Set it up
 
