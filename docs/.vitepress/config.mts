@@ -13,6 +13,7 @@ const guideSidebar = [
       { text: 'How It Works', link: '/guide/architecture' },
       { text: 'Moving from Version 3', link: '/guide/upgrading' },
       { text: 'Changelog', link: '/changelog' },
+      { text: 'Privacy Policy', link: '/privacy' },
     ],
   },
 ];
@@ -164,6 +165,7 @@ export default extendConfig(
       sidebar: {
         '/guide/': guideSidebar,
         '/changelog': guideSidebar,
+        '/privacy': guideSidebar,
         '/cli/': cliSidebar,
         '/app/': cliSidebar,
         '/server/': serverSidebar,

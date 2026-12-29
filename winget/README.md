@@ -1,31 +1,34 @@
 # winget manifests
 
-Two packages in the Windows Package Manager:
-
 | Package | Installs | Command |
 |---------|----------|---------|
-| `Unne.CLI` | only the `unne` command line (portable) | `winget install Unne.CLI` |
-| `Unne.App` | the desktop app (tray + window) **and** the `unne` command | `winget install Unne.App` |
+| `Unne.CLI` | only the `unne` command line, from `unne-windows.zip` | `winget install Unne.CLI` |
+| `Unne.App` | the desktop app and its Windows service, with an installer that asks for administrator rights | `winget install Unne.App` |
 
-`Unne.App` uses the windowed build (`unne-app-windows-*.exe`) as an installer:
-`app install --no-login` installs it per user into `%LOCALAPPDATA%\Programs\Unne`
-without UI and registers the "Unne" entry in Apps & Features (`app uninstall`).
+Neither is in the Windows Package Manager yet. The submissions of 3.2.3
+([CLI](https://github.com/microsoft/winget-pkgs/pull/457188), [App](https://github.com/microsoft/winget-pkgs/pull/457189))
+passed the automatic checks, but were closed because there was no privacy policy (`PrivacyUrl`, repository policy 1.5.1).
 
-## New version
+## Submitting version 4
 
-Copy the previous version folder, bump `PackageVersion`, `ReleaseDate`, the
-URLs and `InstallerSha256` (from the release's `checksums.txt`), then open one
-PR per package to microsoft/winget-pkgs — or let wingetcreate do it:
+1. Publish the release. Its files must not change afterwards: the manifests hold their hashes.
+2. Check that https://unne.site/privacy opens and still says what the programs do.
+3. Write the manifests from the published files:
 
-```powershell
-wingetcreate update Unne.CLI --version 3.3.0 --submit --urls `
-  "https://github.com/unne-cli/core/releases/download/v3.3.0/unne-windows-amd64.exe|x64" `
-  "https://github.com/unne-cli/core/releases/download/v3.3.0/unne-windows-arm64.exe|arm64" `
-  "https://github.com/unne-cli/core/releases/download/v3.3.0/unne-windows-386.exe|x86"
-wingetcreate update Unne.App --version 3.3.0 --submit --urls `
-  "https://github.com/unne-cli/core/releases/download/v3.3.0/unne-app-windows-amd64.exe|x64" `
-  "https://github.com/unne-cli/core/releases/download/v3.3.0/unne-app-windows-arm64.exe|arm64" `
-  "https://github.com/unne-cli/core/releases/download/v3.3.0/unne-app-windows-386.exe|x86"
-```
+   ```bash
+   winget/make.py 4.0.0 <folder with unne-windows.zip and UNNE-4.0.0-setup.exe>
+   ```
 
-Validate locally: `winget validate --manifest winget/manifests/u/Unne/<App|CLI>/<version>`.
+4. On Windows, for each package:
+
+   ```powershell
+   winget validate --manifest winget\manifests\u\Unne\CLI\4.0.0
+   winget settings --enable LocalManifestFiles   # once, as administrator
+   winget install --manifest winget\manifests\u\Unne\CLI\4.0.0
+   ```
+
+   Also try `winget uninstall`.
+5. Open one pull request per package to microsoft/winget-pkgs, named `New package: Unne.CLI version 4.0.0`.
+   Answer moderators within a few days: a silent pull request is closed automatically.
+
+The files under `manifests` up to 3.2.3 are the old submissions.
