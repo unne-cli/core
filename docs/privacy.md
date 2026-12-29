@@ -80,4 +80,6 @@ UNNE does not sell data or use it for advertising. Data leaves the server only i
 
 Changes to this policy are published on this page. Its history is public in the [repository](https://github.com/unne-cli/core/commits/main/docs/privacy.md).
 
-Questions and requests: [open an issue](https://github.com/unne-cli/core/issues). Issues are public, so do not put personal data, tokens or traffic in them.
+Questions and requests about your data: [khamrakulov.700@gmail.com](mailto:khamrakulov.700@gmail.com).
+
+For anything else you can also [open an issue](https://github.com/unne-cli/core/issues). Issues are public, so do not put personal data, tokens or traffic in them.
