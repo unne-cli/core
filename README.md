@@ -12,7 +12,7 @@ This repository holds the documentation and the releases.
 
 ## Features
 
-- Websites, APIs and WebSocket on a subdomain; SSH, RDP, PostgreSQL, MySQL, Oracle, Redis and any TCP service on a port
+- Websites, APIs, WebSocket, GraphQL and gRPC on a subdomain; SSH, RDP, PostgreSQL, MySQL, Oracle, Redis and any TCP service on a port
 - A system service that keeps tunnels open from the moment the computer starts
 - Sign-in with a code: no tokens to copy, and one sign-in works on one computer
 - Limits, tunnel types and reserved addresses for each client

@@ -23,7 +23,7 @@ Each type is in one of three states for a client:
 | **On request** | Sees the type as closed and can ask for it |
 | **Hidden** | Does not see the type and cannot ask for it |
 
-Types: HTTP, TCP, SSH, RDP, PostgreSQL, MySQL, Oracle, Redis, Kubernetes. A new client may open HTTP and TCP, and can ask for the rest. Change this for new clients under **Settings**. A type that is off there does not work for anyone.
+Types: HTTP, WebSocket, GraphQL, gRPC, TCP, SSH, RDP, PostgreSQL, MySQL, Oracle, Redis, Kubernetes. A new client may open HTTP, WebSocket, GraphQL and TCP, and can ask for the rest. Change this for new clients under **Settings**. A type that is off there does not work for anyone.
 
 If you take a type away, open tunnels of this type close at once.
 

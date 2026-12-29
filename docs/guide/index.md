@@ -26,7 +26,7 @@ More in [How it works](/guide/architecture).
 
 ## What you can do
 
-- Publish [websites, APIs and WebSocket](/cli/http-tunnels) on a subdomain.
+- Publish [websites, APIs, WebSocket, GraphQL and gRPC](/cli/http-tunnels) on a subdomain.
 - Publish [SSH, RDP, PostgreSQL, MySQL, Oracle, Redis and any TCP service](/cli/tcp-tunnels) on a port.
 - [Keep tunnels open](/cli/background) without a terminal, from the moment the computer starts.
 - [Start and stop tunnels from the website](/cli/remote-control), if you allow it on the computer.
@@ -41,7 +41,6 @@ More in [How it works](/guide/architecture).
 These are planned and do **not** work today:
 
 - the desktop app;
-- gRPC tunnels;
 - certificates that the server gets by itself.
 
 ## Next

@@ -6,10 +6,10 @@ Fields of what the [server API](/api/) returns. "Or `null`" means that the value
 
 | Value | Address |
 | --- | --- |
-| `http`, `kubernetes` | Subdomain |
+| `http`, `websocket`, `graphql`, `grpc`, `kubernetes` | Subdomain |
 | `tcp`, `ssh`, `rdp`, `postgres`, `mysql`, `oracle`, `redis` | Port |
 
-`grpc` is reserved for later. The server refuses it now.
+Later versions can add types. Show one you don't know by its name.
 
 ## User
 
@@ -65,7 +65,7 @@ An open tunnel.
 }
 ```
 
-`url` of a port tunnel looks like `tcp://app.example.com:20017`. Bytes are counted since the tunnel was opened, and `connections` are those open now.
+`url` of a port tunnel looks like `tcp://app.example.com:20017`, and of a WebSocket tunnel like `wss://chat.example.com`. Bytes are counted since the tunnel was opened, and `connections` are those open now.
 
 ## SavedTunnel
 

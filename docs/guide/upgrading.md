@@ -44,7 +44,7 @@ Then move the computers one after another:
 
 ## New in version 4
 
-- Tunnel types for SSH, RDP, databases and Kubernetes, and [requests for access](/server/users#tunnel-types) to them.
+- Tunnel types for gRPC, GraphQL, SSH, RDP, databases and Kubernetes, and [requests for access](/server/users#tunnel-types) to them.
 - [Webhooks](/server/webhooks) that work while your computer is off.
 - [Starting tunnels from the website](/cli/remote-control).
 - [Protection of addresses](/server/addresses#protection), [notifications](/server/notifications) and [sign-in with an identity provider](/server/identity-provider).

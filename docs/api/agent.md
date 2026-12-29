@@ -82,12 +82,12 @@ type Status = {
 
 type TunnelSpec = {
   name: string                  // unique on this computer
-  proto: "http" | "tcp" | "ssh" | "rdp" | "postgres" | "mysql"
+  proto: "http" | "websocket" | "graphql" | "grpc" | "tcp" | "ssh" | "rdp" | "postgres" | "mysql"
        | "oracle" | "redis" | "kubernetes"
   upstream: string              // "localhost:3000"
   subdomain?: string | null     // null: the server picks one, and it is kept
   remote_port?: number | null   // the same
-  host_header?: string | null   // "rewrite": the local address
+  host_header?: string | null   // "rewrite": the local address. Not for grpc
   enabled?: boolean             // true
 }
 
@@ -110,12 +110,13 @@ type RequestSummary = {
   started_at: string
   duration_ms: number | null    // null: still running
   method: string
-  path: string
+  path: string                  // gRPC: "/shop.Orders/Add"
+  operation: string | null      // GraphQL, after the end: "mutation AddOrder"
   status: number | null
   request_bytes: number
   response_bytes: number
   client_addr: string
-  error: string | null
+  error: string | null          // gRPC: also "gRPC status 5", with status 200
 }
 
 type RequestDetail = RequestSummary & {

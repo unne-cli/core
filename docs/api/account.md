@@ -88,7 +88,7 @@ Save a tunnel on that computer and open it.
 | `proto` | Required. One of the [tunnel types](/api/objects#tunnel-types) |
 | `upstream` | Required. The address on that computer |
 | `name` | Up to 64 characters. If the computer has a tunnel with this name, it adds a number |
-| `subdomain` | For `http` and `kubernetes`. Without it the server picks one |
+| `subdomain` | For types with a [subdomain](/api/objects#tunnel-types). Without it the server picks one |
 | `remote_port` | For the other types. The same |
 
 Returns 202 and a [Command](/api/objects#command). A 409 with `field` means that the address is taken.

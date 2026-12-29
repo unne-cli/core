@@ -1,5 +1,7 @@
 # HTTP Tunnels
 
+Websites, APIs, [WebSocket](#websocket), [GraphQL](#graphql), [gRPC](#grpc) and [Kubernetes](#kubernetes) get a subdomain.
+
 ```bash
 unne http 3000
 ```
@@ -51,6 +53,40 @@ The local certificate is not checked, so a self-signed one works. Visitors see t
 
 The server replaces these headers if a visitor sends them, so the local service can trust them when it is reached only through the tunnel.
 
+## WebSocket
+
+```bash
+unne websocket 3000 --subdomain chat    # or: unne ws 3000
+```
+
+The address is shown as `wss://chat.example.com`. A WebSocket also passes through `http` and `graphql` tunnels, so a website that uses one needs no second tunnel. This type is for a service that is only a WebSocket, and lets an administrator allow it separately.
+
+## GraphQL
+
+```bash
+unne graphql 4000 --subdomain api
+```
+
+It works like an HTTP tunnel, subscriptions included. The list of requests names the operation, such as `mutation AddOrder`, instead of the path.
+
+## gRPC
+
+```bash
+unne grpc 50051 --subdomain orders
+```
+
+If the local service uses TLS, write `https://localhost:50051`. Its certificate is not checked.
+
+Clients connect to `orders.example.com:443` with TLS. All kinds of calls work, streaming in both directions too.
+
+- gRPC needs this type: it does not pass through an `http` tunnel.
+- The local service gets its own address as the host, so `--host-header` has no effect. The public name is in `x-forwarded-host`.
+- The list of requests shows the method as the path, such as `/shop.Orders/Add`. A call that failed is marked with its gRPC status.
+- When nothing answers, the client gets the status `UNAVAILABLE` with the reason.
+- A reverse proxy in front of the server must pass HTTP/2. [Server installation](/server/installation#_6-nginx) has the settings for nginx. Without them clients can use port 8443 of the server, `orders.example.com:8443`.
+
+A new client of the server cannot open this type until an administrator [allows it](/server/users#tunnel-types).
+
 ## Kubernetes
 
 A Kubernetes API server is published like a website. It has a type of its own, so that an administrator can allow it separately.
@@ -63,7 +99,5 @@ unne kubernetes --subdomain cluster    # https://localhost:6443
 
 ## Good to know
 
-- WebSocket works.
 - Bodies of any size are streamed. A reverse proxy in front of the server may have a limit of its own.
 - Before the first visit a browser may show a [warning page](/server/error-pages#warning-page).
-- gRPC tunnels don't work yet.

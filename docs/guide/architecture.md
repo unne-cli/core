@@ -29,7 +29,7 @@ Programs on the computer can control the background agent through its [local API
 
 | Tunnel | Public address |
 | --- | --- |
-| HTTP, Kubernetes | A subdomain: `https://shop.example.com` |
+| HTTP, WebSocket, GraphQL, gRPC, Kubernetes | A subdomain: `https://shop.example.com` |
 | Everything else | A port of the server: `app.example.com:20017` |
 
 An address in use belongs to a **device**, not to a connection. If a computer loses power and comes back before the server has noticed, it gets its address back at once. Another device gets the error `address_in_use`.

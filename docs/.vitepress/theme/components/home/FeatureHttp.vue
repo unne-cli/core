@@ -10,7 +10,7 @@
         <ul class="checkmark-list">
           <li>Your own name with<code class="mx-1 outline-none bg-nickel/50 text-aqua">--subdomain</code></li>
           <li>HTTPS for visitors, by the server’s certificate</li>
-          <li>WebSocket, and bodies of any size</li>
+          <li>WebSocket, GraphQL and gRPC</li>
           <li>The visitor’s address in<code class="mx-1 outline-none bg-nickel/50 text-aqua">X-Forwarded-For</code></li>
         </ul>
       </div>

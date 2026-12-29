@@ -120,6 +120,7 @@ map $http_upgrade $unne_connection {
 
 server {
     listen 443 ssl;
+    http2 on;    # before nginx 1.25.1: listen 443 ssl http2;
     server_name app.example.com *.example.com;
 
     ssl_certificate     /etc/unne4-cert/fullchain.pem;
@@ -128,6 +129,9 @@ server {
     client_max_body_size 0;
 
     location / {
+        error_page 418 = @grpc;
+        if ($content_type ~ ^application/grpc) { return 418; }
+
         proxy_pass http://127.0.0.1:18080;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
@@ -140,6 +144,16 @@ server {
         proxy_read_timeout 1h;
         proxy_send_timeout 1h;
     }
+
+    location @grpc {
+        grpc_pass grpc://127.0.0.1:18080;
+        grpc_set_header Host $host;
+        grpc_set_header X-Forwarded-For $remote_addr;
+        grpc_set_header X-Forwarded-Proto $scheme;
+        grpc_read_timeout 1h;
+        grpc_send_timeout 1h;
+        grpc_socket_keepalive on;
+    }
 }
 ```
 
@@ -147,7 +161,7 @@ server {
 nginx -t && systemctl reload nginx
 ```
 
-Other sites on this nginx keep working: an exact name wins over a wildcard.
+Other sites on this nginx keep working: an exact name wins over a wildcard. The part about gRPC is only for [gRPC tunnels](/cli/http-tunnels#grpc).
 
 ## 7. Firewall
 

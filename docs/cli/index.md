@@ -15,6 +15,7 @@ unne postgres                       # PostgreSQL on a port of the server
 | `unne login [server]` | [Sign in](/cli/sign-in) through the website |
 | `unne logout` | Sign out on this computer |
 | `unne http <address>` | Publish a [website or an API](/cli/http-tunnels) |
+| `unne websocket <address>`, `graphql <address>`, `grpc <address>` | The same for [WebSocket](/cli/http-tunnels#websocket), [GraphQL](/cli/http-tunnels#graphql) and [gRPC](/cli/http-tunnels#grpc) |
 | `unne kubernetes [address]` | Publish a Kubernetes API server |
 | `unne tcp <address>` | Publish [any TCP service](/cli/tcp-tunnels) |
 | `unne ssh`, `rdp`, `postgres`, `mysql`, `oracle`, `redis` | The same for a known service, with its usual port |
@@ -33,8 +34,8 @@ unne postgres                       # PostgreSQL on a port of the server
 
 | Option | For | |
 | --- | --- | --- |
-| `--subdomain`, `-s` | `http`, `kubernetes` | The name before the server's domain |
-| `--host-header` | `http`, `kubernetes` | Send this `Host` header to the local service. `rewrite` sends the local address |
+| `--subdomain`, `-s` | `http`, `websocket`, `graphql`, `grpc`, `kubernetes` | The name before the server's domain |
+| `--host-header` | The same, except `grpc` | Send this `Host` header to the local service. `rewrite` sends the local address |
 | `--port`, `-p` | the others | The port on the server |
 | `--background`, `-b` | all | Save the tunnel in the background agent |
 | `--name`, `-n` | all | Name of the tunnel, up to 64 characters |
@@ -45,6 +46,6 @@ unne postgres                       # PostgreSQL on a port of the server
 | --- | --- |
 | `3000` | `localhost:3000` |
 | `192.168.1.20:8080` | A service on another computer in your network |
-| `https://localhost:8443` | A local service with HTTPS, only for `http` and `kubernetes` |
+| `https://localhost:8443` | A local service with HTTPS, only for types with a subdomain |
 
 The certificate of a local HTTPS service is not checked, so a self-signed one works.

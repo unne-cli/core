@@ -7,7 +7,7 @@ Downloads: [GitHub Releases](https://github.com/unne-cli/core/releases).
 A rewrite of the server and the command line. It does not work together with version 3: see [Moving from version 3](/guide/upgrading).
 
 - **Sign-in with a code.** `unne login` shows a code, and you type it on the website. One sign-in works on one computer.
-- **Tunnel types**: HTTP, TCP, SSH, RDP, PostgreSQL, MySQL, Oracle, Redis and Kubernetes. Each type is allowed, available on request, or hidden for a client.
+- **Tunnel types**: HTTP, WebSocket, GraphQL, gRPC, TCP, SSH, RDP, PostgreSQL, MySQL, Oracle, Redis and Kubernetes. Each type is allowed, available on request, or hidden for a client.
 - **System service** on macOS, Windows and Linux that starts with the computer, before anyone signs in.
 - **Webhooks** that are answered and kept while your computer is off.
 - **Tunnels from the website**, if the computer allows it.
