@@ -1,20 +1,22 @@
 # Changelog
 
-Unne has two parts with their own changelogs:
+Downloads: [GitHub Releases](https://github.com/unne-cli/core/releases).
 
-- **[App Changelog](/cli/changelog)** — the desktop app, `unne ui` and the `unne` command line.
-- **[Server Changelog](/server/changelog)** — `unns` and the admin panel.
+## Version 4
 
-Both are released together under the same version: [GitHub Releases](https://github.com/unne-cli/core/releases).
+A rewrite of the server and the command line. It does not work together with version 3: see [Moving from version 3](/guide/upgrading).
 
-| Version | Date | Highlights |
-|---------|------|------------|
-| [v3.2.3](/cli/changelog#v3-2-3) | 2026-10-21 | Windows: the window no longer closes right after opening |
-| [v3.2.2](/cli/changelog#v3-2-2) | 2026-10-21 | Windows window fix, `unne` command installed with the app, server version fix |
-| [v3.2.1](/cli/changelog#v3-2-1) | 2026-10-20 | Unne as a regular desktop app, setup and install inside the app, Russian language |
-| [v3.2.0](/cli/changelog#v3-2-0) | 2026-10-20 | Tray / menu bar icon, native window, new logo |
-| [v3.1.0](/server/changelog#v3-1-0) | 2026-10-20 | Background service and autostart, self-update, HTTP/TCP on/off, safe DB upgrades |
-| [v3.0.0](/server/changelog#v3-0-0) | 2026-10-19 | New admin panel, user portal, `unne ui`, limits and reservations |
-| [v2.0.1](/server/changelog#v2-0-1) | 2026-04-13 | Fixes |
-| [v2.0.0](/cli/changelog#v2-0-0) | 2026-04-12 | Full rewrite: `unne` + `unns`, TUI, admin panel |
-| [v1.0](/cli/changelog#v1-0) | 2026-02-06 | First prototype |
+- **Sign-in with a code.** `unne login` shows a code, and you type it on the website. One sign-in works on one computer.
+- **Tunnel types**: HTTP, TCP, SSH, RDP, PostgreSQL, MySQL, Oracle, Redis and Kubernetes. Each type is allowed, available on request, or hidden for a client.
+- **System service** on macOS, Windows and Linux that starts with the computer, before anyone signs in.
+- **Webhooks** that are answered and kept while your computer is off.
+- **Tunnels from the website**, if the computer allows it.
+- **Address protection**: a password, a list of networks, a request limit.
+- **Sign-in with an identity provider** through OpenID Connect.
+- **Notifications** in Telegram or at your own address.
+- **New website** for administrators and clients in Russian, English and Uzbek.
+- **New [server API](/api/)** and a [local API of the agent](/api/agent).
+
+## Version 3 and earlier
+
+See the [version 3 changelog](/v3/changelog).

@@ -1,52 +1,31 @@
-# Error Pages
+# Pages for Visitors
 
-Unne Server shows styled error pages to browser visitors when something goes wrong.
+## Warning page
 
-## Page Types
+Before the first visit to a tunnel a browser shows *You are about to open someone's tunnel* with a **Continue** button. It protects people from pages that pretend to be something else.
 
-### Warning Page (200)
+It is shown only when a person opens a page in a browser. Programs, API calls and requests made by the page itself pass. After **Continue** the browser does not ask again at this address for 7 days.
 
-Shown on the first browser visit to a tunnel. Asks the visitor to confirm they want to proceed.
+- An administrator turns it on or off for each client. For new clients it is on.
+- A request with the header `X-Unne-Skip-Warning`, with any value, does not get it.
 
-**Bypass options:**
-- Cookie `unne_confirmed_<subdomain>=1` (set automatically after confirming, lasts 24h)
-- Header `X-Unne-Skip-Warning: 1`
-- Non-browser User-Agent (API clients, curl, etc.)
-- Client flag `--skip-warning` (if user has `skip_warning` permission)
+A change applies when the tunnel is opened the next time.
 
-### Not Found (404)
+## Errors
 
-Shown when a subdomain has no active tunnel. Includes:
-- Error code `ERR_UNNE_404`
-- CLI command to fix the issue
-- Refresh button
+| Status | Page | Why |
+| --- | --- | --- |
+| 404 | *Tunnel not found* | No tunnel is open at this address now |
+| 502 | *Tunnel is not answering* | The computer behind the tunnel did not answer |
+| 502 | *Nothing answers at localhost:3000 on this computer* | The computer is connected, but its local service is not running. The answer has the header `X-Unne-Error: upstream_unreachable` |
 
-### Offline (502)
+At a [webhook's](/server/webhooks) address:
 
-Shown when a tunnel is registered but the upstream is unreachable. This means:
-- The CLI client is connected to the server
-- But the local service is not running or not responding
+| Status | Why |
+| --- | --- |
+| 404 | There is no such webhook, or it is off |
+| 408 | The request took longer than 30 seconds to arrive |
+| 413 | Longer than 10 MB |
+| 429 | More than 300 requests in a minute |
 
-### Generic Error
-
-Shown for other errors with a custom error code and message.
-
-## Design
-
-All pages use a shadcn-inspired design:
-- Clean white background
-- Alert component with colored left border (red for errors, amber for warnings)
-- Lucide icons
-- Request ID badge for debugging
-- Responsive layout
-
-## Customization
-
-Error page templates are embedded in the server binary at `internal/server/pages/`. To customize:
-
-1. Fork the repository
-2. Edit the HTML templates in `internal/server/pages/`
-3. Modify styles in `internal/server/pages/base.css`
-4. Rebuild the server binary
-
-The CSS and HTML are embedded via Go's `embed.FS` — no external dependencies at runtime.
+These pages cannot be changed.

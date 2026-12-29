@@ -8,12 +8,12 @@
           <span class="inline-block">Your Server, Your Rules.</span>
         </h1>
         <p class="self-stretch text-center text-balance text-nickel">
-          Expose local services to the internet through your own infrastructure. No third parties, no limits, no vendor lock-in.
+          Publish local services at a public address through your own server, without third parties.
         </p>
       </div>
       <div class="flex items-center gap-5">
         <a href="/guide/" target="_self" class="button button--primary"> Get Started </a>
-        <a href="/cli/" target="_self" class="button"> CLI Reference </a>
+        <a href="/cli/" target="_self" class="button"> Command Line </a>
       </div>
     </div>
   </div>

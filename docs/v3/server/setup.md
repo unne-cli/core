@@ -1,4 +1,9 @@
-# Server Setup
+# Server Setup (version 3)
+
+::: info This is version 3
+The current version is 4: see its [documentation](/guide/) and [what changes](/guide/upgrading).
+:::
+
 
 ## Interactive Setup
 

@@ -4,7 +4,7 @@
   >
     <h2 class="text-white">Everything you need in one tool</h2>
     <p class="max-w-md text-white/70 text-balance sm:text-pretty">
-      Unne gives you a complete self-hosted tunnel infrastructure — server, CLI, admin panel, and observability — all in a single binary.
+      The server, the command line, a website for administrators and clients, webhooks and an API.
     </p>
   </section>
 </template>

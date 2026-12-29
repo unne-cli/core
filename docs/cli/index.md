@@ -1,69 +1,50 @@
-# Unne App
+# Command Line
 
-The Unne app runs on your computer and connects your local services to your Unne Server. It's one program you can use two ways:
+`unne` publishes local services from a terminal and can keep tunnels open in the background.
 
-- **Desktop app** — open Unne like any other app: a tray / menu bar icon and a window to create, start and inspect tunnels. Setup and installation happen inside the app. See [Desktop App](/cli/desktop).
-- **Command line** — the same `unne` binary in a terminal: quick tunnels, scripts, servers without a screen.
-
-Both share the same settings (`~/.unne`), saved tunnels and background service, so you can switch between them at any time.
-
-## Install
-
-| | |
-|---|---|
-| Desktop app | [macOS](https://github.com/unne-cli/core/releases/latest/download/Unne-macOS.zip) · [Windows x64](https://github.com/unne-cli/core/releases/latest/download/unne-app-windows-amd64.exe) · [Windows ARM](https://github.com/unne-cli/core/releases/latest/download/unne-app-windows-arm64.exe) |
-| Command line (macOS / Linux) | `curl -fsSL https://unne.site/cli/install \| bash` |
-| Command line (Windows) | `irm https://unne.site/cli/install.ps1 \| iex` |
-
-More: [Installation](/cli/installation).
+```bash
+unne login app.example.com          # once on each computer
+unne http 3000 --subdomain shop     # https://shop.example.com
+unne postgres                       # PostgreSQL on a port of the server
+```
 
 ## Commands
 
-| Command | Description |
-|---------|-------------|
-| `unne app` | Start the desktop app (tray icon + window) |
-| `unne app install` / `uninstall` | Add / remove Unne in Applications or the Start menu |
-| `unne ui` | Open the web interface in the browser |
-| `unne setup` | Interactive first-time configuration (the app does this on first launch) |
-| `unne http <port>` | Quick HTTP tunnel on a local port |
-| `unne tcp <port>` | Quick TCP tunnel on a local port |
-| `unne start` | Start tunnels defined in `unne.yml` |
-| `unne service install` | Run tunnels in the background from computer start-up |
-| `unne update` | Update to the latest version |
-| `unne check` | Verify server connectivity |
-| `unne version` | Show version info |
-| `unne help` | Show help |
+| Command | What it does |
+| --- | --- |
+| `unne login [server]` | [Sign in](/cli/sign-in) through the website |
+| `unne logout` | Sign out on this computer |
+| `unne http <address>` | Publish a [website or an API](/cli/http-tunnels) |
+| `unne kubernetes [address]` | Publish a Kubernetes API server |
+| `unne tcp <address>` | Publish [any TCP service](/cli/tcp-tunnels) |
+| `unne ssh`, `rdp`, `postgres`, `mysql`, `oracle`, `redis` | The same for a known service, with its usual port |
+| `unne status` | Show the connection and the [saved tunnels](/cli/background). Also `unne list` |
+| `unne start <name>` | Start a saved tunnel |
+| `unne stop <name>` | Stop a saved tunnel |
+| `unne rm <name>` | Delete a saved tunnel |
+| `unne remote-control <value>` | Let the [website start tunnels](/cli/remote-control) here: `off`, `localhost` or `any-host` |
+| `unne service install` | Run the background agent as a system service |
+| `unne service uninstall` | Remove the service. Saved tunnels stay |
+| `unne agent` | Run the background agent in this terminal |
 
-## Global Flags
+`unne help <command>` shows all options. `unne --version` shows the version.
 
-| Flag | Description |
-|------|-------------|
-| `--config <path>` | Path to config file (default: `unne.yml`) |
-| `--subdomain <name>` | Desired subdomain (HTTP only) |
-| `--remote-port <port>` | Remote port (TCP only) |
-| `--proxy <url>` | Proxy URL (`socks5://` or `http://`) |
-| `--skip-warning`, `--sw` | Skip browser warning page |
-| `--no-tui` | Disable TUI, use log-only output |
-| `--webui` | Enable web inspector |
-| `--webui-port <port>` | Web inspector port (default: `4040`) |
+## Options of tunnels
 
-## Quick Examples
+| Option | For | |
+| --- | --- | --- |
+| `--subdomain`, `-s` | `http`, `kubernetes` | The name before the server's domain |
+| `--host-header` | `http`, `kubernetes` | Send this `Host` header to the local service. `rewrite` sends the local address |
+| `--port`, `-p` | the others | The port on the server |
+| `--background`, `-b` | all | Save the tunnel in the background agent |
+| `--name`, `-n` | all | Name of the tunnel, up to 64 characters |
 
-```bash
-# Expose a local web app
-unne http 3000
+## The local address
 
-# Expose with a custom subdomain
-unne http 3000 --subdomain myapp
+| You write | It means |
+| --- | --- |
+| `3000` | `localhost:3000` |
+| `192.168.1.20:8080` | A service on another computer in your network |
+| `https://localhost:8443` | A local service with HTTPS, only for `http` and `kubernetes` |
 
-# TCP tunnel for PostgreSQL
-unne tcp 5432 --remote-port 15432
-
-# Start all tunnels from config with web inspector
-unne start --webui
-
-# Headless mode through a proxy
-unne http 8080 --no-tui --proxy socks5://127.0.0.1:1080
-```
-
-Changes by version: [App Changelog](/cli/changelog).
+The certificate of a local HTTPS service is not checked, so a self-signed one works.

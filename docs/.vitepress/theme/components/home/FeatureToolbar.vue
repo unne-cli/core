@@ -4,9 +4,9 @@ import { ref, onMounted, onUnmounted } from 'vue';
 const features = [
   { id: 'feature-http', label: 'http' },
   { id: 'feature-tcp', label: 'tcp' },
-  { id: 'feature-tui', label: 'tui & inspector' },
-  { id: 'feature-config', label: 'config' },
-  { id: 'feature-options', label: 'options' },
+  { id: 'feature-webhooks', label: 'webhooks' },
+  { id: 'feature-background', label: 'background' },
+  { id: 'feature-website', label: 'website' },
 ];
 
 const activeSection = ref('feature-http');

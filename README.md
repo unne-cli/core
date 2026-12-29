@@ -1,55 +1,42 @@
-# Unne
+# UNNE
 
-Self-hosted tunnel solution — expose local services to the internet through your own server.
-
-## Quick Install (Server)
+Self-hosted tunnels: publish a service that runs on your computer at a public address, through a server of your own.
 
 ```bash
-curl -fsSL https://unne.site/server/install | sudo bash
+unne login app.example.com       # type the code on the website
+unne http 3000 --subdomain shop  # https://shop.example.com
+unne postgres                    # app.example.com:20017
 ```
 
-## Download (CLI)
-
-Download from [Releases](https://github.com/unne-cli/core/releases) for your platform.
-
-| Binary | Platform |
-|--------|----------|
-| `unne-darwin-arm64` | macOS Apple Silicon |
-| `unne-darwin-amd64` | macOS Intel |
-| `unne-linux-amd64` | Linux x86_64 |
-| `unne-linux-arm64` | Linux ARM64 |
-| `unne-windows-amd64.exe` | Windows x64 |
-| `unns-linux-amd64` | Server Linux x86_64 |
-| `unns-linux-arm64` | Server Linux ARM64 |
-
-## Usage
-
-```bash
-# Client: expose local port
-unne http 3000
-unne http 3000 -s myapp
-unne tcp 5432 -rp 15432
-
-# Server: manage
-unns setup
-unns config list
-unns user create john secret
-unns token gen 1 macbook
-```
+This repository holds the documentation and the releases.
 
 ## Features
 
-- HTTP & TCP tunnels with yamux multiplexing
-- TUI dashboard with request inspector (mitmproxy-style)
-- Web inspector (Chrome DevTools Network style)
-- User management with per-user limits
-- Admin panel WebUI
-- Reserved subdomains
-- Proxy support (SOCKS5, HTTP)
+- Websites, APIs and WebSocket on a subdomain; SSH, RDP, PostgreSQL, MySQL, Oracle, Redis and any TCP service on a port
+- A system service that keeps tunnels open from the moment the computer starts
+- Sign-in with a code: no tokens to copy, and one sign-in works on one computer
+- Limits, tunnel types and reserved addresses for each client
+- Address protection with a password, a list of networks or a request limit
+- Webhooks that are answered while your computer is off
+- Sign-in with your identity provider (OpenID Connect), notifications, and an API
 
 ## Documentation
 
-[unne.site](https://unne.site/)
+- [What is UNNE?](https://unne.site/guide/)
+- [Try it on one computer](https://unne.site/guide/try)
+- [Server installation](https://unne.site/server/installation)
+- [CLI installation](https://unne.site/cli/installation)
+- [Server API](https://unne.site/api/)
+
+## Version 3
+
+Versions 3 and 4 do not work together. Version 3 has [its own documentation](https://unne.site/v3/guide/) and stays in [release v3.2.3](https://github.com/unne-cli/core/releases/tag/v3.2.3).
+
+```bash
+curl -fsSL https://unne.site/server/install | sudo UNNE_VERSION=v3.2.3 bash
+```
+
+See [Moving from version 3](https://unne.site/guide/upgrading).
 
 ## Contributing
 

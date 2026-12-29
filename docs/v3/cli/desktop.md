@@ -1,4 +1,9 @@
-# Desktop App (Tray & Window)
+# Desktop App (Tray & Window) (version 3)
+
+::: info This is version 3
+The current version is 4: see its [documentation](/guide/) and [what changes](/guide/upgrading).
+:::
+
 
 Unne is also a regular desktop app: an icon in the macOS menu bar or the Windows / Linux system tray, plus a native window with the same interface as `unne ui`.
 
@@ -6,9 +11,9 @@ Unne is also a regular desktop app: an icon in the macOS menu bar or the Windows
 
 | OS | Download | |
 |----|----------|--|
-| macOS | [Unne-macOS.zip](https://github.com/unne-cli/core/releases/latest/download/Unne-macOS.zip) | Unzip and open **Unne.app** |
-| Windows (x64) | [unne-app-windows-amd64.exe](https://github.com/unne-cli/core/releases/latest/download/unne-app-windows-amd64.exe) | Run it |
-| Windows (ARM) | [unne-app-windows-arm64.exe](https://github.com/unne-cli/core/releases/latest/download/unne-app-windows-arm64.exe) | Run it |
+| macOS | [Unne-macOS.zip](https://github.com/unne-cli/core/releases/download/v3.2.3/Unne-macOS.zip) | Unzip and open **Unne.app** |
+| Windows (x64) | [unne-app-windows-amd64.exe](https://github.com/unne-cli/core/releases/download/v3.2.3/unne-app-windows-amd64.exe) | Run it |
+| Windows (ARM) | [unne-app-windows-arm64.exe](https://github.com/unne-cli/core/releases/download/v3.2.3/unne-app-windows-arm64.exe) | Run it |
 | Linux | install the CLI, then `unne app install` | Adds Unne to the app menu |
 
 On first launch Unne asks for your **server, port and token** and checks the connection. Then it offers to **install itself**:
@@ -30,7 +35,7 @@ The app isn't code-signed yet. macOS: right-click Unne.app → **Open** the firs
 
 Opening the app starts the tray icon and the window:
 
-- If the [background service](/cli/autostart) or `unne ui` is already running, the app connects to it.
+- If the [background service](/v3/cli/autostart) or `unne ui` is already running, the app connects to it.
 - Otherwise the app runs your tunnels itself on a random local port. Quitting the tray stops them.
 
 ## Commands
@@ -54,7 +59,7 @@ The icon turns blue while at least one tunnel is online.
 
 ## Where tunnels run
 
-If the [background service](/cli/autostart) is installed, the tray and window only control it: quitting the tray leaves your tunnels running. Without the service, the tray runs the tunnels itself and **Quit** stops them.
+If the [background service](/v3/cli/autostart) is installed, the tray and window only control it: quitting the tray leaves your tunnels running. Without the service, the tray runs the tunnels itself and **Quit** stops them.
 
 ## Native window
 

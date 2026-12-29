@@ -1,6 +1,11 @@
-# Server Changelog
+# Server Changelog (version 3)
 
-Changes to Unne Server (`unns`) and its admin panel. App changes: [App Changelog](/cli/changelog).
+::: info This is version 3
+The current version is 4: see its [documentation](/guide/) and [what changes](/guide/upgrading).
+:::
+
+
+Changes to Unne Server (`unns`) and its admin panel. App changes: [App Changelog](/v3/cli/changelog).
 
 Update with `sudo unns update` (or **Update now** on the admin dashboard).
 

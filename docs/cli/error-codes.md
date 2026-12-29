@@ -1,40 +1,42 @@
-# Error Codes
+# Errors
 
-Unne uses standardized error codes prefixed with `STATUS_UNNE_`.
+`unne` prints the reason in words. The codes below appear in `unne status --json` and in the [local API](/api/agent).
 
-## Error Code Reference
+## From the server
 
-| Code | Description |
-|------|-------------|
-| `STATUS_UNNE_AUTH_FAILED` | Invalid or expired authentication token |
-| `STATUS_UNNE_SUBDOMAIN_TAKEN` | Requested subdomain is already in use |
-| `STATUS_UNNE_PROTOCOL_ERROR` | Handshake protocol error (malformed request) |
-| `STATUS_UNNE_TUNNEL_LIMIT` | Maximum tunnel limit reached for your account |
-| `STATUS_UNNE_PROTOCOL_DENIED` | Your account is not allowed to use this protocol |
-| `STATUS_UNNE_TRAFFIC_EXCEEDED` | Traffic limit exceeded for the current period |
-| `STATUS_UNNE_DEVICE_LIMIT` | Maximum device limit reached for your account |
-| `STATUS_UNNE_USER_DISABLED` | Your user account has been disabled by admin |
-| `STATUS_UNNE_TOKEN_DISABLED` | This token has been revoked or disabled |
-| `STATUS_UNNE_PORT_UNAVAILABLE` | Requested TCP port is unavailable |
-| `STATUS_UNNE_SERVER_ERROR` | Internal server error |
+| Code | Meaning | What happens next |
+| --- | --- | --- |
+| `invalid_token` | The sign-in is unknown or was revoked | Stops. Run `unne login` |
+| `wrong_device` | The sign-in belongs to another computer | Stops. Run `unne login` here |
+| `account_disabled` | An administrator turned the account off | Tries again every minute |
+| `device_limit` | Too many devices of the account are online | Tries again every minute |
+| `tunnel_limit` | The account has too many open tunnels | Tries again every minute |
+| `traffic_limit` | The traffic for this period is used up | Tries again every 5 minutes |
+| `protocol_not_allowed` | The account may not open this type of tunnel | Tries again every minute |
+| `address_in_use` | Another device uses the address | Tries again every 5 seconds |
+| `address_reserved` | The address is reserved for someone else | Tries again every minute |
+| `address_invalid` | Not a valid name, or a port outside the server's range | Stops. Choose another address |
+| `no_free_address` | The server has no free port left | Tries again every 30 seconds |
+| `displaced` | This computer opened the same address again elsewhere | Stops |
+| `closed_by_admin` | The tunnel was closed on the website | Stops. Start it again with `unne start` |
+| `unsupported_protocol` | The server does not support this version | Tries again every 10 minutes. Update `unne` or the server |
+| `shutting_down` | The server is restarting | Tries again after a second |
+| `bad_request`, `internal` | A fault in the program or on the server | Tries again |
 
-## HTTP Error Pages
+When an administrator changes the account, refused tunnels are tried again at once.
 
-When accessing a tunnel via browser, the server shows styled error pages:
+## While signing in
 
-| Page | HTTP Status | When |
-|------|-------------|------|
-| **Warning** | 200 | First visit from browser (confirmation required) |
-| **Not Found** | 404 | Tunnel/subdomain doesn't exist |
-| **Offline** | 502 | Tunnel exists but upstream is unreachable |
-| **Error** | Varies | Generic error with code and description |
+| Code | Meaning |
+| --- | --- |
+| `server_unreachable` | No version 4 server answers there. Check the domain, the network and the certificate |
+| `login_denied` | Someone pressed **Do not connect** on the website |
+| `login_expired` | The code was not typed within 10 minutes. Run `unne login` again |
 
-## Legacy Error Codes
+## Common messages
 
-For backward compatibility with older servers:
+**`The background agent is not running`**: `status`, `start`, `stop`, `rm`, `remote-control` and `--background` need it. Run `unne service install`.
 
-| Legacy | New Code |
-|--------|----------|
-| `UNNE_ERR_403` | `STATUS_UNNE_AUTH_FAILED` |
-| `UNNE_ERR_102` | `STATUS_UNNE_SUBDOMAIN_TAKEN` |
-| `UNNE_ERR_101` | `STATUS_UNNE_PROTOCOL_ERROR` |
+**`There is already a tunnel named …`**: choose another name with `--name`, or delete the old one with `unne rm`.
+
+**Visitors see `Nothing answers at localhost:3000 on this computer`**: the tunnel works, but the local service does not. Check that it runs and that the port is right. Other pages are described in [Pages for visitors](/server/error-pages).

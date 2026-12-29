@@ -1,6 +1,6 @@
-# Contributing to Unne Docs
+# Contributing to UNNE Docs
 
-Thank you for your interest in contributing to Unne documentation!
+Thank you for your interest in contributing to UNNE documentation!
 
 ## Translations
 
@@ -34,7 +34,7 @@ We welcome translations into any language. Currently supported:
 ### Adding a new language
 
 1. Create a new directory `docs/<lang-code>/`
-2. Add the locale config in `docs/.vitepress/config.ts`
+2. Add the locale config in `docs/.vitepress/config.mts`
 3. Copy the English pages and translate them
 4. Submit a PR
 

@@ -1,4 +1,9 @@
-# Admin API Reference
+# Admin API Reference (version 3)
+
+::: info This is version 3
+The current version is 4: see its [documentation](/guide/) and [what changes](/guide/upgrading).
+:::
+
 
 The Admin Panel exposes a REST API on the admin port (default: `4041`).
 

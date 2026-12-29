@@ -1,4 +1,9 @@
-# Token Management
+# Token Management (version 3)
+
+::: info This is version 3
+The current version is 4: see its [documentation](/guide/) and [what changes](/guide/upgrading).
+:::
+
 
 Tokens are authentication credentials that CLI clients use to connect to the server. Each token is bound to a user and optionally to a device.
 
@@ -50,4 +55,4 @@ When `max_devices` is set on a user, each token counts as one device. If a user 
 - Tokens are stored as SHA-256 hashes only
 - The raw token is displayed once at generation and never stored
 - Revoking a token immediately disconnects the client
-- Tokens can be managed via CLI or [Admin Panel](/server/admin-panel)
+- Tokens can be managed via CLI or [Admin Panel](/v3/server/admin-panel)
