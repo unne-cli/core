@@ -43,7 +43,7 @@ The connection between your computer and the server is always encrypted with TLS
 
 | What | How long |
 | --- | --- |
-| Account: user name, email if given, role, limits, language, last activity. Passwords only as a hash | Until the account is deleted |
+| Account: user name, email if given, role, limits, language, last activity. Passwords only as a hash. With an identity provider, also the identifier it uses for you | Until the account is deleted |
 | Devices: name, operating system, program version, IP address, last activity, saved tunnels. Tokens and device keys only as a hash | Until the device or the account is deleted |
 | Reserved addresses and their protection rules, access requests | Until they or the account are deleted |
 | Amount of traffic per account and hour, without its content | Until the account is deleted |
@@ -55,7 +55,7 @@ The connection between your computer and the server is always encrypted with TLS
 
 **The content of tunnel traffic is not stored on the server.** It is passed on and forgotten. Webhooks are the exception, because keeping requests is what they are for.
 
-The website uses only the cookies it needs for signing in. The operator may keep backups, in which deleted data remains until the backup is replaced.
+The website uses only the cookies it needs for signing in, and remembers a light or dark look in the browser. If a [warning page](/server/error-pages#warning-page) is shown before a tunnel, one more cookie remembers for 7 days that the visitor pressed **Continue**. The operator may keep backups, in which deleted data remains until the backup is replaced.
 
 ## Who else receives data
 
@@ -64,7 +64,7 @@ UNNE does not sell data or use it for advertising. Data leaves the server only i
 - **Visitors and your own services** receive the traffic you publish. Your local service gets the visitor's IP address in the `X-Forwarded-For` header.
 - **An identity provider**, if the operator connected one, takes part in signing in.
 - **Notifications**: if the operator turned them on, events such as a user name and a device go to Telegram or to an address the operator chose.
-- **Webhook forwarding** sends received requests to the address that the webhook's owner set.
+- **Webhook forwarding** passes received requests on to the tunnel that the webhook's owner chose.
 - **The law**, where the operator is obliged to disclose data.
 
 ## Your choices
