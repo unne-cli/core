@@ -2,26 +2,9 @@
 
 Computers don't ask the internet for a new version of UNNE. They ask **your server**, so you decide when your people update.
 
-## Hand out a release
+## Handing out a release
 
-Each [release](https://github.com/unne-cli/core/releases) has a file `unne-updates.tar`. It holds a folder `updates` with the programs for all systems and their signature. Put the folder into the server's data folder, as root:
-
-```bash
-tar -xf unne-updates.tar -C /root
-chown -R unne4: /root/updates
-rm -rf /var/lib/unne4/updates
-mv /root/updates /var/lib/unne4/updates
-```
-
-The server need not restart. Check what it offers:
-
-```bash
-curl -s https://app.example.com/updates/release.json
-```
-
-[Update the server](/server/installation#updating) first, then hand out the same version to computers.
-
-To stop offering updates, delete the folder. Another place for it is set with [`updates_dir`](/server/configuration#settings).
+The file with the programs for servers to hand out is not in the 4.0.0 release yet. It will be added there, and the steps will be described here. Until then your server offers no updates, and computers are updated by hand: on Windows run the new [installer](/app/#install), elsewhere [replace the program](/cli/installation#by-hand).
 
 ## What happens on computers
 

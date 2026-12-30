@@ -223,7 +223,7 @@ rm -rf /opt/unne4/web && cp -r web /opt/unne4/
 systemctl start unne4
 ```
 
-The server is away for a few seconds. Computers reconnect by themselves and get their addresses back. If the database needs a change, the new version makes it on its first start. Then [hand out the version](/server/updates) to computers.
+The server is away for a few seconds. Computers reconnect by themselves and get their addresses back. If the database needs a change, the new version makes it on its first start.
 
 To go back, stop the service, put both copies back in place and start it again. Everything done after the update is lost then.
 

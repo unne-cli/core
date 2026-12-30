@@ -12,6 +12,8 @@ It is a separate product from the [command line](/cli/), with its own installer.
 
 On macOS and Linux use the [command line](/cli/installation). An app for macOS comes in a later version.
 
+The [release](https://github.com/unne-cli/core/releases/tag/v4.0.0) also has `checksums.txt` with the checksum of every file.
+
 Run the installer. It asks for administrator rights, because it also installs the [background service](/cli/background).
 
 The installer is not signed, so Windows may show *Windows protected your PC*. Press **More info**, then **Run anyway**.
@@ -49,13 +51,15 @@ The app and `unne` on one computer use the same background agent. They share the
 
 ## Updates
 
-The app gets new versions from [your server](/server/updates). Open its settings to look for one and install it. Tunnels are away for a few seconds and keep their addresses.
+The app gets new versions from [your server](/server/updates). Open its settings to look for one and install it. Tunnels are away for a few seconds and keep their addresses. If the new version does not start, the old one is put back.
+
+If the server offers no updates, download the new installer and run it. The sign-in and the tunnels stay.
 
 ## Remove
 
-Open **Settings** in Windows, then **Apps**, and remove **UNNE 4**. This removes the service too.
+Open **Settings** in Windows, then **Apps**, and remove **UNNE 4**. This removes the app, the service, the `unne` command that the app added and everything else it set up.
 
-The sign-in and the saved tunnels stay in the [agent's folder](/cli/configuration#folder). Delete it as well if you don't need them.
+The uninstaller asks whether to remove the sign-in and the list of tunnels on this computer too. Choose **No** if you are going to install UNNE again: everything will then be as it was.
 
 ## Version 3
 

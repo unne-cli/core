@@ -50,4 +50,4 @@ When an administrator changes the account, refused tunnels are tried again at on
 
 **`There is already a tunnel named …`**: choose another name with `--name`, or delete the old one with `unne rm`.
 
-**Visitors see `Nothing answers at localhost:3000 on this computer`**: the tunnel works, but the local service does not. Check that it runs and that the port is right. Other pages are described in [Pages for visitors](/server/error-pages).
+**Visitors see *The service on that computer is not answering*, or a program gets `Nothing answers at localhost:3000 on this computer.`**: the tunnel works, but the local service does not. Check that it runs and that the port is right. Other pages are described in [Pages for visitors](/server/error-pages).

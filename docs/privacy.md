@@ -55,7 +55,7 @@ The connection between your computer and the server is always encrypted with TLS
 
 **The content of tunnel traffic is not stored on the server.** It is passed on and forgotten. Webhooks are the exception, because keeping requests is what they are for.
 
-The website uses only the cookies it needs for signing in, and remembers a light or dark look in the browser. If a [warning page](/server/error-pages#warning-page) is shown before a tunnel, one more cookie remembers for 7 days that the visitor pressed **Continue**. The operator may keep backups, in which deleted data remains until the backup is replaced.
+The website uses only the cookies it needs for signing in, and remembers a light or dark look in the browser. If a [warning page](/server/error-pages#warning-page) is shown before a tunnel, one more cookie remembers for 7 days that the visitor chose to go to the site. The operator may keep backups, in which deleted data remains until the backup is replaced.
 
 ## Who else receives data
 

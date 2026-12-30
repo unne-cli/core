@@ -12,6 +12,7 @@ A rewrite of the server, the command line and the desktop app. It does not work 
 - **System service** on Windows, macOS and Linux that starts with the computer, before anyone signs in.
 - **Webhooks** that are answered and kept while your computer is off.
 - **Tunnels from the website**, if the computer allows it.
+- **Pages for visitors** in Russian and English, with the name and colour of your server.
 - **Address protection**: a password, a list of networks, a request limit.
 - **Sign-in with an identity provider** through OpenID Connect.
 - **Notifications** in Telegram or at your own address.
