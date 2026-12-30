@@ -7,7 +7,7 @@ The files must be the very ones that are published: their hashes go into the man
 """
 import datetime, hashlib, pathlib, sys
 
-SCHEMA = "1.28.0"
+SCHEMA = "1.12.0"
 version, files = sys.argv[1], pathlib.Path(sys.argv[2])
 here = pathlib.Path(__file__).parent
 today = datetime.date.today().isoformat()
