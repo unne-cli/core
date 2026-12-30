@@ -19,13 +19,17 @@ Later versions can add types. Show one you don't know by its name.
 | `email` | Or `null` |
 | `role` | `client` or `admin` |
 | `enabled` | |
-| `protocols` | Allowed tunnel types |
+| `tunnels_enabled`, `webhooks_enabled` | [Services](/server/users#services). In `/me`, whether the user has the service now; in `/admin/users`, the switch of this user |
+| `protocols` | Allowed tunnel types. In `/me` empty while tunnels are off |
 | `requestable_protocols` | Types the user sees as closed and can ask for |
 | `hidden_protocols` | Types the user does not see. Only for administrators |
-| `max_tunnels`, `max_devices`, `traffic_limit` | `0` means no limit |
-| `traffic_period` | `day` or `month` |
+| `max_tunnels`, `max_devices`, `traffic_limit`, `max_session_minutes` | `0` means no limit |
+| `traffic_period` | `day`, `month` or `quarter` |
 | `traffic_used` | Bytes in the current period |
 | `warning_page` | |
+| `warning_choice` | Whether the user may open tunnels without the warning page. `false` while `warning_page` is off |
+| `custom_subdomain`, `custom_port` | Whether the user may choose any free one |
+| `auto_reserved` | Only in the answer to adding a user: `subdomains` and `ports` that were reserved, `missing_subdomains` and `missing_ports` that could not be |
 | `locale` | `ru`, `en` or `uz` |
 | `has_password` | |
 | `oidc_linked` | Whether the user signs in with the [identity provider](/server/identity-provider) |
@@ -78,6 +82,7 @@ A tunnel saved on a computer, open or not.
 | `remote_control` | Whether the computer takes commands from the website |
 | `name`, `proto`, `upstream` | |
 | `subdomain`, `remote_port` | Or `null` |
+| `skip_warning` | Who gets no [warning page](/cli/http-tunnels#without-the-warning-page): a list of `browser` and `api`. Without `warning_choice` the page is shown all the same |
 | `enabled` | Whether it should be open |
 | `state` | `stopped`, `opening`, `online` or `failed`. `opening` also when the computer is offline and will open it later |
 | `url`, `error` | Or `null` |
@@ -145,6 +150,7 @@ The [fields you can set](/api/webhooks#fields), and:
 | --- | --- |
 | `id`, `user_id`, `username` | |
 | `url` | The address that takes requests |
+| `available` | `false` while webhooks are off for the owner or the whole server. Then it takes no requests, whatever `enabled` says |
 | `requests_today` | |
 | `last_request_at` | Or `null` |
 | `created_at` | |

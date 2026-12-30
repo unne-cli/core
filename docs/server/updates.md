@@ -4,7 +4,7 @@ Computers don't ask the internet for a new version of UNNE. They ask **your serv
 
 ## Handing out a release
 
-The file with the programs for servers to hand out is not in the 4.0.1 release yet. It will be added there, and the steps will be described here. Until then your server offers no updates, and computers are updated by hand: on Windows run the new [installer](/app/#install), elsewhere [replace the program](/cli/installation#by-hand).
+The file with the programs for servers to hand out is not in the 4.1.0 release yet. It will be added there, and the steps will be described here. Until then your server offers no updates, and computers are updated by hand: on Windows run the new [installer](/app/#install), elsewhere [replace the program](/cli/installation#by-hand).
 
 ## What happens on computers
 

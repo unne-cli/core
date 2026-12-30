@@ -37,6 +37,7 @@ unne postgres                       # PostgreSQL on a port of the server
 | --- | --- | --- |
 | `--subdomain`, `-s` | `http`, `websocket`, `graphql`, `grpc`, `kubernetes` | The name before the server's domain |
 | `--host-header` | The same, except `grpc` | Send this `Host` header to the local service. `rewrite` sends the local address |
+| `--skip-warning` | The same as `--subdomain` | Open without the [warning page](/cli/http-tunnels#without-the-warning-page): `browser`, `api` or `all`. The administrator must allow it |
 | `--port`, `-p` | the others | The port on the server |
 | `--background`, `-b` | all | Save the tunnel in the background agent |
 | `--name`, `-n` | all | Name of the tunnel, up to 64 characters |

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Writes the winget manifests of a version 4 release.
 
-    winget/make.py 4.0.1 <folder with unne-windows.zip and UNNE-4.0.1-setup.exe>
+    winget/make.py 4.1.0 <folder with unne-windows.zip and UNNE-4.1.0-setup.exe>
 
 The files must be the very ones that are published: their hashes go into the manifests.
 """
 import datetime, hashlib, pathlib, sys
 
-SCHEMA = "1.28.0"
+SCHEMA = "1.12.0"
 version, files = sys.argv[1], pathlib.Path(sys.argv[2])
 here = pathlib.Path(__file__).parent
 today = datetime.date.today().isoformat()

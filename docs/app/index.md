@@ -8,11 +8,11 @@ It is a separate product from the [command line](/cli/), with its own installer.
 
 | System | Download |
 | --- | --- |
-| Windows 10 (1809) or newer, 64-bit | [UNNE-4.0.1-setup.exe](https://github.com/unne-cli/core/releases/download/v4.0.1/UNNE-4.0.1-setup.exe) |
+| Windows 10 (1809) or newer, 64-bit | [UNNE-4.1.0-setup.exe](https://github.com/unne-cli/core/releases/download/v4.1.0/UNNE-4.1.0-setup.exe) |
 
 On macOS and Linux use the [command line](/cli/installation). An app for macOS comes in a later version.
 
-The [release](https://github.com/unne-cli/core/releases/tag/v4.0.1) also has `checksums.txt` with the checksum of every file.
+The [release](https://github.com/unne-cli/core/releases/tag/v4.1.0) also has `checksums.txt` with the checksum of every file.
 
 Run the installer. It asks for administrator rights, because it also installs the [background service](/cli/background).
 
@@ -31,6 +31,8 @@ It works like [`unne login`](/cli/sign-in).
 Choose the type, enter the local address, and a name if you want one of your own. All [types of the command line](/cli/#commands) are there. If you may not open a type, you can ask the administrator for it.
 
 A tunnel is saved. Closing the window does not close it: the app stays next to the clock.
+
+If the administrator lets you, you can open a website [without the warning page](/cli/http-tunnels#without-the-warning-page).
 
 **Requests** shows the last 500 HTTP requests with headers and bodies, and can send one again.
 

@@ -17,6 +17,27 @@ They see their addresses under **My tunnels**.
 - Names under **Blocked names** in the settings can be reserved for a client. The names [the server keeps for itself](/server/configuration#names-the-server-keeps) cannot.
 - **Release** makes the address free for everyone.
 
+## Addresses that the server makes up
+
+Under **Settings**, **New addresses** you choose what a subdomain looks like when the client did not name one:
+
+| Format | Example | |
+| --- | --- | --- |
+| Random | `a7f3k2m9` | 8 letters and digits. This is the default |
+| Words | `swift-hawk` | Easy to remember, but also easier to guess |
+| ULID | `01jf5xr3kpmn8d4e2q7v0btw9a` | Sorts by time |
+| UUID v4 | `9dc05aa2-d199-4533-bdd2-44208609fed6` | |
+
+Addresses that tunnels have already stay the same.
+
+### Reserve for new clients
+
+The server can reserve up to 50 subdomains and up to 50 ports for every new client, also for one who comes through the [identity provider](/server/identity-provider). Subdomains have the format above, ports are random ones from the [server's range](/server/configuration#tcp). Clients who are there already are not affected.
+
+If there are too few free ports, the client is added with fewer, and the website tells you how many are missing.
+
+Together with [**Own subdomain** and **Own TCP port**](/server/users#own-addresses) turned off, clients have exactly the addresses you gave them and those that the server makes up.
+
 ## Protection
 
 You can limit who opens a reserved address. The owner does it under **My tunnels**, an administrator under **Addresses**: press the shield, **Protect the address**.

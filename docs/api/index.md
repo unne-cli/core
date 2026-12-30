@@ -70,16 +70,17 @@ Needs no sign-in.
 ```json
 {
   "name": "UNNE",
-  "version": "4.0.1",
+  "version": "4.1.0",
   "base_domain": "example.com",
   "tcp_host": "app.example.com",
   "agent_address": "app.example.com:8443",
   "password_login": true,
   "oidc": {"name": "Company ID"},
-  "features": ["access", "webhooks", "remote_start", "protection", "notifications", "updates"],
+  "features": ["tunnels", "webhooks", "access", "remote_start", "protection", "notifications", "updates"],
   "release": null,
   "accent_color": null,
-  "accent_gradient": true
+  "accent_gradient": true,
+  "default_locale": "ru"
 }
 ```
 
@@ -88,7 +89,8 @@ Needs no sign-in.
 | `base_domain` | A tunnel with a name is at `<name>.<base_domain>` |
 | `tcp_host` | A tunnel with a port is at `<tcp_host>:<port>` |
 | `agent_address` | Where computers connect |
-| `features` | Parts that this server has. Check here before you use them |
+| `features` | Parts that this server has. Check here before you use them. `tunnels` and `webhooks` are missing while they are [off](/server/users#services) for the whole server |
+| `default_locale` | `ru`, `en` or `uz`: the language for browsers that ask for none of these |
 | `release` | The [programs this server hands out](#programs-for-download), or `null` |
 | `oidc` | The [identity provider](/server/identity-provider), or `null` |
 
@@ -98,7 +100,7 @@ Needs no sign-in.
 
 ```json
 {
-  "version": "4.0.1",
+  "version": "4.1.0",
   "published_at": "2027-01-15T10:00:00Z",
   "notes": {"ru": "", "en": "Fixes"},
   "files": [
@@ -106,10 +108,10 @@ Needs no sign-in.
       "kind": "cli",
       "os": "windows",
       "arch": "x86_64",
-      "name": "unne-cli-4.0.1-windows-x86_64.exe",
+      "name": "unne-cli-4.1.0-windows-x86_64.exe",
       "size": 9437184,
       "sha256": "…",
-      "url": "/updates/unne-cli-4.0.1-windows-x86_64.exe"
+      "url": "/updates/unne-cli-4.1.0-windows-x86_64.exe"
     }
   ]
 }

@@ -16,7 +16,7 @@ Every change is written to the [activity log](#activity-log).
   "bytes_in_today": 162,
   "bytes_out_today": 1536,
   "started_at": "2026-12-29T20:41:18.704Z",
-  "version": "4.0.1",
+  "version": "4.1.0",
   "certificate": {"source": "file", "expires_at": "2027-03-01T00:00:00.000Z"}
 }
 ```
@@ -40,19 +40,25 @@ Every change is written to the [activity log](#activity-log).
 | `email` | `null` | |
 | `role` | `client` | `client` or `admin`. 422 if the identity provider decides it |
 | `enabled` | `true` | `false` ends connections and sessions at once |
+| `tunnels_enabled`, `webhooks_enabled` | `true` | [Services](/server/users#services) of this user |
 | `protocols` | from settings | [Types](/api/objects#tunnel-types) that are allowed |
 | `hidden_protocols` | from settings | Types the user does not see. One type cannot be in both lists; if you send only one list, it wins |
 | `max_tunnels` | from settings | Open tunnels at once |
 | `max_devices` | from settings | Devices online at once |
 | `traffic_limit` | from settings | Bytes for each period, both directions together |
-| `traffic_period` | `month` | `day` or `month` |
+| `traffic_period` | `month` | `day`, `month` or `quarter` |
+| `max_session_minutes` | from settings | How long one tunnel may stay open |
+| `custom_subdomain`, `custom_port` | from settings | Whether the user may choose any free one. `false` closes tunnels at other addresses at once |
 | `warning_page` | from settings | Show the [warning page](/server/error-pages#warning-page) |
+| `warning_choice` | `false` | Let the user open tunnels without it |
 
 ```bash
 curl -b cookies.txt https://app.example.com/api/v1/admin/users \
   -H 'X-Unne-Request: 1' -H 'Content-Type: application/json' \
   -d '{"username": "anna", "password": "…", "max_tunnels": 5}'
 ```
+
+The answer to adding a user has `auto_reserved`: the addresses [reserved for new clients](/server/addresses#reserve-for-new-clients), and how many are missing.
 
 A 409 with `field: "username"` means that the name is taken. A 409 without it means that this is the last administrator with access, who cannot be turned off, deleted or made a client.
 
@@ -131,10 +137,15 @@ Who is told about [events](/server/notifications). At most 50 recipients.
 | `name` | Name of this installation, 1 to 40 characters |
 | `accent_color` | Such as `#0029cc`, or `null` for the usual look |
 | `accent_gradient` | Gradient instead of a flat colour |
+| `default_locale` | `ru`, `en` or `uz`: for browsers that ask for none of these, and for new accounts |
+| `tunnels_enabled`, `webhooks_enabled` | [Services](/server/users#services) for the whole server |
 | `protocols` | [Types](/api/objects#tunnel-types) that work on this server at all |
 | `password_login` | When `false`, only administrators can use a password |
 | `reserved_names` | Subdomains nobody can take |
-| `default_protocols`, `default_hidden_protocols`, `default_max_tunnels`, `default_max_devices`, `default_traffic_limit`, `default_warning_page` | What a new user gets |
+| `subdomain_format` | [Names that the server makes up](/server/addresses#addresses-that-the-server-makes-up): `random`, `words`, `ulid` or `uuid` |
+| `auto_reserve_subdomains`, `auto_reserve_ports` | How many addresses are reserved for each new user, 0 to 50 |
+| `tcp_ports` | `first`, `last` and how many are `free`. Read only: the range is in [`server.toml`](/server/configuration#tcp) |
+| `default_protocols`, `default_hidden_protocols`, `default_max_tunnels`, `default_max_devices`, `default_traffic_limit`, `default_warning_page`, `default_max_session_minutes`, `default_custom_subdomain`, `default_custom_port` | What a new user gets |
 
 ## Activity log
 

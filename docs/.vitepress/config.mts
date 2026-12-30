@@ -125,6 +125,26 @@ const v3Sidebar = [
   },
 ];
 
+const mainNav = [
+  { text: 'Guide', link: '/guide/', activeMatch: '^/guide/' },
+  { text: 'CLI', link: '/cli/', activeMatch: '^/(cli|app)/' },
+  { text: 'Server', link: '/server/', activeMatch: '^/server/' },
+  { text: 'API', link: '/api/', activeMatch: '^/api/' },
+];
+
+const v3Nav = [
+  ...mainNav,
+  {
+    text: 'Version 3',
+    activeMatch: '^/v3/',
+    items: [
+      { text: 'Changelog', link: '/v3/changelog' },
+      { text: 'Moving to version 4', link: '/guide/upgrading' },
+      { text: 'Version 4 documentation', link: '/guide/' },
+    ],
+  },
+];
+
 export default extendConfig(
   defineConfig({
     title: 'UNNE',
@@ -146,16 +166,14 @@ export default extendConfig(
         ],
       },
     },
+    additionalConfig: { '/v3/': { themeConfig: { nav: v3Nav } } },
     themeConfig: {
       variant: 'viteplus' as VoidZeroThemeConfig['variant'],
       nav: [
-        { text: 'Guide', link: '/guide/', activeMatch: '^/guide/' },
-        { text: 'CLI', link: '/cli/', activeMatch: '^/(cli|app)/' },
-        { text: 'Server', link: '/server/', activeMatch: '^/server/' },
-        { text: 'API', link: '/api/', activeMatch: '^/api/' },
+        ...mainNav,
         {
           text: 'Version 4',
-          activeMatch: '^/(v3/|changelog)',
+          activeMatch: '^/changelog',
           items: [
             { text: 'Changelog', link: '/changelog' },
             { text: 'Moving from version 3', link: '/guide/upgrading' },

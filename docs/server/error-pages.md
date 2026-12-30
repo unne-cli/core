@@ -1,6 +1,6 @@
 # Pages for Visitors
 
-When a tunnel cannot answer, the server shows the visitor a page of its own. It is in Russian or English, whichever the browser prefers, and in English for all other languages. It carries the server's name and colour from [**Settings**](/server/admin-panel). The texts cannot be changed.
+When a tunnel cannot answer, the server shows the visitor a page of its own. It is in Russian, English or Uzbek, whichever the browser prefers. For other languages it is in the **Default language** from [**Settings**](/server/admin-panel#settings), which is Russian until you change it. It carries the server's name and colour, also from **Settings**. The texts cannot be changed.
 
 ## Warning page
 
@@ -9,9 +9,10 @@ Before the first visit to a tunnel a browser shows *You are opening someone else
 It is shown only when a person opens a page in a browser. Programs, API calls and requests made by the page itself pass. After **Go to the site** the browser does not ask again at this address for 7 days.
 
 - An administrator turns it on or off for each client. For new clients it is on.
+- An administrator can let a client [leave it out](/cli/http-tunnels#without-the-warning-page) for a tunnel of their own.
 - A request with the header `X-Unne-Skip-Warning`, with any value, does not get it.
 
-A change applies when the tunnel is opened the next time.
+A change by the administrator applies at once, also to open tunnels. If you take back the client's right to leave the page out, their tunnels stay open and show it again.
 
 ## Errors
 
@@ -34,7 +35,7 @@ At a [webhook's](/server/webhooks) address:
 
 | Status | Code | Why |
 | --- | --- | --- |
-| 404 | `WEBHOOK_NOT_FOUND` | There is no such webhook, or it is off |
+| 404 | `WEBHOOK_NOT_FOUND` | There is no such webhook, or it is off, or webhooks are off for its owner |
 | 408 | `REQUEST_TIMEOUT` | The request took longer than 30 seconds to arrive |
 | 413 | `BODY_TOO_LONG` | Longer than 10 MB |
 | 429 | `TOO_MANY_REQUESTS` | More than 300 requests in a minute |

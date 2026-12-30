@@ -29,7 +29,7 @@ Press **Ctrl K** (**⌘ K** on a Mac) to find a tunnel, a client, an address or 
 
 An administrator is also a client, with their own tunnels and devices.
 
-A tunnel closed by an administrator does not open again by itself. The client has to start it.
+A tunnel closed by an administrator does not open again by itself. The client has to start it. The same is true for a tunnel that reached its [running time](/server/users#limits).
 
 ## Settings
 
@@ -37,11 +37,14 @@ Changes apply at once.
 
 | Setting | |
 | --- | --- |
-| Name | Shown on the sign-in page and in the page titles |
-| Main colour, gradient | The look of the website |
+| Name | Shown on the sign-in page, in the page titles and on [pages for visitors](/server/error-pages) |
+| Default language | For the sign-in page, pages for visitors and new clients, when the browser asks for none of our languages |
+| Services | [Tunnels and webhooks](/server/users#services) for the whole server. One that is off disappears for every client. What they saved comes back when you turn it on |
+| Main colour, gradient | The look of the website and of pages for visitors |
 | Password sign-in | When off, only administrators can use a password. Turn it off only when clients sign in with an [identity provider](/server/identity-provider) |
 | Tunnel types | Which types work on this server at all, and what a new client gets |
 | For new clients | Limits that are filled in when you add someone. Existing clients keep theirs |
+| New addresses | [What made-up subdomains look like](/server/addresses#addresses-that-the-server-makes-up), and how many addresses a new client gets |
 | Blocked names | Subdomains nobody can take, such as `mail` or `login`. An administrator can still reserve one for a client |
 | Notifications | [Who is told about events](/server/notifications) |
 

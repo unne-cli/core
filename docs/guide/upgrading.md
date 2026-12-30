@@ -34,7 +34,7 @@ Then move the computers one after another:
 | `unne.yml` and `unne start` | Tunnels saved one by one with `--background` |
 | `unne check` | `unne status` |
 | `unne domains` | **My tunnels** on the website |
-| `--skip-warning` | The administrator turns the [warning page](/server/error-pages#warning-page) off for the client |
+| `--skip-warning` | The administrator turns the [warning page](/server/error-pages#warning-page) off for the client, or lets them use [`--skip-warning`](/cli/http-tunnels#without-the-warning-page) |
 | `unne update` from GitHub | [`unne update`](/cli/installation#updating) from your own server |
 | `unns setup`, `unns config`, `unns user`, `unns token` | `server.toml`, `unns admin` and the website |
 | Admin panel on port 4041 | Website and API at one address, such as `https://app.example.com` |

@@ -45,7 +45,7 @@ All of them pass bytes in the same way. The type is there so that an administrat
 unne ssh --port 20022
 ```
 
-The port must be in the server's range: 20000–29999 unless the administrator [changed it](/server/configuration). Without `--port` the server picks a free one. A saved tunnel asks for the same port again after a restart.
+The port must be in the server's range: 20000–29999 unless the administrator [changed it](/server/configuration). Without `--port` the server picks a free one. A saved tunnel asks for the same port again after a restart. An administrator can allow you [only reserved ports](/server/users#own-addresses) and those that the server picks.
 
 ## Connecting
 

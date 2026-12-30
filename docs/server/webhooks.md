@@ -24,6 +24,8 @@ What comes after the key is kept as the path, here `/order?id=7`.
 | Keep requests | 7 days | 1, 7 or 30 days |
 | Take requests | on | When off, the sender gets a 404 |
 
+An administrator can turn webhooks off for [a client](/server/users#services) or for the whole server. Then the sender gets a 404 too, whatever this setting says.
+
 The address cannot be changed later. If it leaks, delete the webhook and make a new one.
 
 ## Passing on
