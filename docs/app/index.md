@@ -12,7 +12,7 @@ It is a separate product from the [command line](/cli/), with its own installer.
 
 On macOS and Linux use the [command line](/cli/installation). An app for macOS comes in a later version.
 
-The [release](https://github.com/unne-cli/core/releases/tag/v4.1.0) also has `checksums.txt` with the checksum of every file.
+The [release](https://github.com/unne-cli/core/releases/tag/v4.1.0) also has `checksums.txt` with the checksums of the installer and the archives.
 
 Run the installer. It asks for administrator rights, because it also installs the [background service](/cli/background).
 
