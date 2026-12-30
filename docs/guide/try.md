@@ -10,7 +10,7 @@
    xattr -c unne unns && chmod +x unne unns
    ```
 
-   On Windows write `.\unne` and `.\unns` instead of `./unne` and `./unns`.
+   On Windows write `.\unne` and `.\unns` instead of `./unne` and `./unns`. If Windows says that `VCRUNTIME140.dll` was not found, install the [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe).
 
 2. Start the server and leave this window open:
 
