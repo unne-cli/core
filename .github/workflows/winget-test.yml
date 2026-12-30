@@ -18,7 +18,8 @@ jobs:
           winget --version
           winget settings --enable LocalManifestFiles
           winget validate --manifest winget-test\${{ matrix.package }}
-          if ($LASTEXITCODE) { throw "validate: $LASTEXITCODE" }
+          if ($LASTEXITCODE -notin 0, -1978335192) { throw "validate: $LASTEXITCODE" }  # the second: warnings only
+          exit 0
       - run: |
           winget install --manifest winget-test\${{ matrix.package }} --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
           if ($LASTEXITCODE) { throw "install: $LASTEXITCODE" }
