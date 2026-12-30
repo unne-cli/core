@@ -2,9 +2,9 @@
 import CoreFeature3Col from '../components/home/CoreFeature3Col.vue';
 import FeatureHttp from '../components/home/FeatureHttp.vue';
 import FeatureTcp from '../components/home/FeatureTcp.vue';
-import FeatureInspect from '../components/home/FeatureInspect.vue';
-import FeatureConfig from '../components/home/FeatureConfig.vue';
-import FeatureOptions from '../components/home/FeatureOptions.vue';
+import FeatureWebhooks from '../components/home/FeatureWebhooks.vue';
+import FeatureBackground from '../components/home/FeatureBackground.vue';
+import FeatureWebsite from '../components/home/FeatureWebsite.vue';
 import FeatureToolbar from '../components/home/FeatureToolbar.vue';
 import HeadingSection2 from '../components/home/HeadingSection2.vue';
 import HeadingSection4 from '../components/home/HeadingSection4.vue';
@@ -26,8 +26,8 @@ import Terminal from '../components/home/Terminal.vue';
     <FeatureToolbar />
     <FeatureHttp />
     <FeatureTcp />
-    <FeatureInspect />
-    <FeatureConfig />
-    <FeatureOptions />
+    <FeatureWebhooks />
+    <FeatureBackground />
+    <FeatureWebsite />
   </section>
 </template>

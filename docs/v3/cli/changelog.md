@@ -1,6 +1,11 @@
-# App Changelog
+# App Changelog (version 3)
 
-Changes to the Unne app — the desktop app, `unne ui` and the `unne` command line. Server changes: [Server Changelog](/server/changelog).
+::: info This is version 3
+The current version is 4: see its [documentation](/guide/) and [what changes](/guide/upgrading).
+:::
+
+
+Changes to the Unne app — the desktop app, `unne ui` and the `unne` command line. Server changes: [Server Changelog](/v3/server/changelog).
 
 Update with `unne update` (or **Update now** in the app).
 
@@ -29,7 +34,7 @@ Update with `unne update` (or **Update now** in the app).
 
 *2026-10-20*
 
-- **Unne is a regular app.** Download **Unne.app** (macOS) or **unne-app-windows-*.exe** (Windows) and open it — no terminal needed. It starts in the tray / menu bar and opens its window. See [Desktop App](/cli/desktop).
+- **Unne is a regular app.** Download **Unne.app** (macOS) or **unne-app-windows-*.exe** (Windows) and open it — no terminal needed. It starts in the tray / menu bar and opens its window. See [Desktop App](/v3/cli/desktop).
 - When neither the background service nor `unne ui` is running, the app runs the tunnels itself on a **random local port**; otherwise it connects to the running one.
 - **Setup in the app**: the first launch asks for the server, port and token and checks them before saving. Change them later in **Settings → Connection** (`unne setup` still works).
 - **Install from the app**: *Settings → Unne app* installs Unne into Applications / the Start menu, lists it under *Settings → Apps* on Windows, opens it at login and can add the `unne` command to the terminal. Uninstall from the same place or with `unne app uninstall`.
@@ -50,7 +55,7 @@ Update with `unne update` (or **Update now** in the app).
 
 *2026-10-20*
 
-- **Background service**: `unne service install|uninstall|status|restart` — a Windows service, a systemd user unit (with lingering) or a launchd agent. See [Autostart](/cli/autostart).
+- **Background service**: `unne service install|uninstall|status|restart` — a Windows service, a systemd user unit (with lingering) or a launchd agent. See [Autostart](/v3/cli/autostart).
 - **Autostart tunnels**: mark tunnels **Start automatically** (or `autostart: true` in `~/.unne/tunnels.yml`); they connect as soon as Unne starts. New **Startup** page in `unne ui`.
 - **Self-update**: `unne update` downloads and installs the latest release and restarts the background service; `--check` only checks. `unne ui` shows **Update now**.
 - Running `unne ui` while the service runs opens the existing UI instead of failing on a busy port.

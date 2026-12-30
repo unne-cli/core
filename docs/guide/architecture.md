@@ -1,77 +1,64 @@
-# Architecture
-
-## System Overview
+# How It Works
 
 ```
-┌─────────────────┐         ┌──────────────────────────┐
-│   Unne CLI      │         │     Unne Server          │
-│                 │   TCP   │                          │
-│  Local Service  │◄───────►│  Control Plane (:8222)   │
-│  TUI Dashboard  │  yamux  │  HTTP Proxy    (:8223)   │
-│  Web Inspector  │         │  Admin Panel   (:4041)   │
-│                 │         │  TCP Listeners (dynamic) │
-└─────────────────┘         └──────────────────────────┘
+ visitors                        UNNE server (unns)                    your computer
+┌──────────┐  HTTPS   ┌──────────────────────────────────┐        ┌──────────────────────┐
+│ browser  │─────────►│ website and API  app.example.com │  TLS   │ agent (unne)         │
+│ API      │          │ HTTP tunnels       *.example.com │◄═══════│   ├► localhost:3000  │
+│ psql,ssh │─────────►│ port tunnels         20000–29999 │        │   └► localhost:5432  │
+└──────────┘   TCP    │ webhooks       hooks.example.com │        └──────────────────────┘
+                      └──────────────────────────────────┘
 ```
 
-## Connection Flow
+## The connection
 
-### Handshake (v2)
+The part of `unne` that holds the connection is called the **agent**. It opens one TLS connection to the server and keeps it. The server's certificate is always checked. All tunnels of the computer and all their visitors share this connection as separate streams.
 
-```
-Client → Server:
-  UNNE_HANDSHAKE:v2
-  TOKEN:<auth_token>
-  PROTOCOL:<http|tcp>
-  SUBDOMAIN:<name>           # for HTTP
-  REMOTE_PORT:<port>         # for TCP
-  SKIP_WARNING:1             # optional
+Browsers and agents can use the same port: the server tells them apart while TLS starts. Behind a reverse proxy agents need a port of their own, because their protocol is not HTTP.
 
-Server → Client:
-  UNNE_READY:<subdomain>     # HTTP success
-  UNNE_READY_TCP:<port>      # TCP success
-  STATUS_UNNE_*              # error codes
-```
+If the connection is lost, the agent tries again after half a second, then less and less often, up to every 30 seconds. It never gives up, and tunnels return at the same addresses.
 
-### HTTP Request Flow
+## The agent
 
-```
-Browser → Server:8223 → Extract subdomain from Host header
-  → Lookup yamux session → Open stream → Forward to client
-  → Client forwards to localhost:PORT → Response travels back
-```
+- `unne http 3000` runs an agent inside the terminal and closes the tunnel with it.
+- `unne service install` runs one in the background as a system service. It starts with the computer, before anyone signs in, and opens the [saved tunnels](/cli/background).
 
-### TCP Request Flow
+Programs on the computer can control the background agent through its [local API](/api/agent). It uses a Unix socket or a Windows named pipe, never a network port, so web pages cannot reach it.
 
-```
-TCP Client → Server:REMOTE_PORT → Open yamux stream
-  → Forward to client → Client forwards to localhost:PORT
-  → Bidirectional raw TCP forwarding
-```
+## Addresses
 
-## Data Storage
+| Tunnel | Public address |
+| --- | --- |
+| HTTP, WebSocket, GraphQL, gRPC, Kubernetes | A subdomain: `https://shop.example.com` |
+| Everything else | A port of the server: `app.example.com:20017` |
 
-| Component | Storage | Purpose |
-|-----------|---------|---------|
-| Server | SQLite (`unne.db`) | Users, tokens, sessions, traffic logs |
-| Server | YAML (`config.yml`) | Server configuration |
-| Client | YAML (`~/.unne/settings.yml`) | Global client settings |
-| Client | YAML (`unne.yml`) | Project-local tunnel config |
-| Client | In-memory ring buffer | Captured HTTP exchanges |
+An address in use belongs to a **device**, not to a connection. If a computer loses power and comes back before the server has noticed, it gets its address back at once. Another device gets the error `address_in_use`.
 
-## Project Structure
+An address the server picked is kept with the saved tunnel, so it survives restarts. To be sure that nobody else takes a name, an administrator can [reserve it](/server/addresses).
 
-```
-cmd/
-  unne/main.go              # CLI client entry point
-  unns/main.go       # Server entry point
-internal/
-  config/                   # Client configuration
-  tunnel/                   # Tunnel client + HTTP capture
-  tui/                      # BubbleTea terminal UI
-  webui/                    # Client-side web inspector
-  proxy/                    # SOCKS5/HTTP proxy dialer
-  server/                   # Server core + HTTP handler
-  store/                    # SQLite data layer
-  admin/                    # Admin panel WebUI
-  setup/                    # Server setup wizard + config CLI
-```
+## HTTP
+
+The server reads the name from the request and passes the request through the tunnel. Bodies are streamed in both directions and are not cut or collected in memory. WebSocket works.
+
+The server sets `X-Forwarded-For`, `X-Forwarded-Proto` and `X-Forwarded-Host`, and replaces values that a visitor sent.
+
+## Security
+
+- One sign-in works on one computer. A copied token, or a copied folder of the agent, is refused elsewhere.
+- The server stores only hashes of device tokens and web sessions. Passwords are hashed with Argon2.
+- When a device is revoked or an account is turned off, open connections end at once.
+- The website can start tunnels on a computer only after [someone allows it on that computer](/cli/remote-control).
+- Webhooks answer from their own subdomain, apart from the website.
+
+::: warning
+A tunnel is public until you limit it. Protect the local service itself, or set a password, networks or a request limit for a [reserved address](/server/addresses#protection).
+:::
+
+## Data
+
+| Where | What |
+| --- | --- |
+| Server, `data_dir/unne.db` | SQLite database: users, devices, addresses, webhooks, notification recipients, settings, traffic, activity log |
+| Server, `server.toml` | [Domain, ports and certificate](/server/configuration) |
+| Computer, `agent.json` in the [agent's folder](/cli/configuration#folder) | The sign-in and the saved tunnels |
+| Computer, memory | The last 500 requests |

@@ -2,7 +2,7 @@
 home: true
 layout: home
 theme: light
-titleTemplate: The Unified Toolchain for the Web
+titleTemplate: Self-Hosted Tunnel Solution
 ---
 
 <script setup>

@@ -1,52 +1,48 @@
-# What is Unne?
+# What is UNNE?
 
-Unne is a self-hosted tunneling solution that allows you to expose local services to the internet through your own server. Think of it as a self-hosted alternative to ngrok, Cloudflare Tunnel, or localtunnel.
+UNNE publishes a service that runs on your computer at a public address. You start a tunnel, and a website, an API, a database or a remote desktop on `localhost` can be reached from the internet. It works like ngrok, but the server is yours.
 
-## Components
+These pages describe **version 4**. Version 3 has [its own documentation](/v3/guide/).
 
-Unne consists of two parts:
+## Parts
 
-| Component | Description |
-|-----------|-------------|
-| **Unne App** (`unne`) | Runs on your computer and creates tunnels — as a desktop app (tray icon + window) or from the command line |
-| **Unne Server** (`unns`) | Server application that accepts tunnel connections and routes traffic |
+| Part | What it does |
+| --- | --- |
+| **UNNE server** (`unns`) | Runs on a machine with a public IP address. It takes visitors, passes them to tunnels, and has a website for administrators and clients |
+| **UNNE CLI** (`unne`) | Runs on your computer, opens tunnels from a terminal, and can keep them open as a system service |
+| **UNNE app** | A separate [desktop app](/app/) for Windows |
 
-## How It Works
+## How it works
 
 ```
-Internet → Unne Server (your VPS) → Yamux Multiplexing → Unne App → Local Service
-                                ↑
-                    subdomain.yourdomain.com
+visitor ── https://shop.example.com ──► UNNE server ══ one TLS connection ══► unne ──► localhost:3000
 ```
 
-1. You run `unns` on a VPS with a public IP and domain
-2. DNS for `*.yourdomain.com` points to your server
-3. You create a tunnel in the Unne app (or run `unne http 3000`) on your computer
-4. The app connects to the server and establishes a multiplexed tunnel
-5. Your local service is now accessible at `https://random.yourdomain.com`
+1. `unne` connects from your computer to the server, so you don't need a public IP address or open ports at home or in the office.
+2. The server gives the tunnel an address: a subdomain for websites, a port for everything else.
+3. Every visitor becomes a stream inside that one connection, and `unne` passes it to the local service.
 
-## Key Features
+More in [How it works](/guide/architecture).
 
-- **Desktop app** for macOS, Windows and Linux: tray icon, native window, setup and installation inside the app
-- **Background service** that starts your tunnels when the computer turns on
-- **HTTP tunnels** with custom or auto-generated subdomains
-- **TCP tunnels** for databases, SSH, and other protocols
-- **TUI dashboard** with mitmproxy-style request inspector
-- **Web inspector** with Chrome DevTools Network console style
-- **User management** with per-user limits and quotas
-- **Admin panel** for server administration
-- **Proxy support** (SOCKS5, HTTP CONNECT)
-- **Warning pages** for first-time visitors (configurable)
-- **English and Russian** interface
+## What you can do
 
-## Protocol
+- Publish [websites, APIs, WebSocket, GraphQL and gRPC](/cli/http-tunnels) on a subdomain.
+- Publish [SSH, RDP, PostgreSQL, MySQL, Oracle, Redis and any TCP service](/cli/tcp-tunnels) on a port.
+- [Keep tunnels open](/cli/background) without a terminal, from the moment the computer starts.
+- [Start and stop tunnels from the website](/cli/remote-control), if you allow it on the computer.
+- Take [webhooks](/server/webhooks) even while your computer is off, and pass them on to a tunnel.
+- Give each client [their own limits, tunnel types and addresses](/server/users).
+- [Protect an address](/server/addresses#protection) with a password, a list of networks or a request limit.
+- Let people sign in with [your identity provider](/server/identity-provider).
+- Get [notifications](/server/notifications) in Telegram or at your own address.
 
-Unne uses [yamux](https://github.com/hashicorp/yamux) for multiplexing multiple streams over a single TCP connection. This allows efficient bidirectional communication between the client and server without opening multiple ports.
+## Not available yet
 
-## Security
+- The desktop app for macOS. The [command line](/cli/installation) works there.
+- Certificates that the server gets by itself. [Give it one](/server/installation#_2-certificate).
 
-- Tokens are stored as SHA-256 hashes (never in plaintext)
-- Admin passwords use bcrypt
-- Per-user protocol restrictions and traffic limits
-- Browser warning pages for first-time visitors
-- Session-based admin authentication
+## Next
+
+- [Try it on one computer](/guide/try): no domain, no certificate
+- [Getting started](/guide/getting-started) with a server of your own
+- [Moving from version 3](/guide/upgrading)

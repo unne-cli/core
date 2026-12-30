@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Unne Server
+title: UNNE Server
 ---
 
 <script setup>

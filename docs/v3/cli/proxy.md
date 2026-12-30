@@ -1,4 +1,9 @@
-# Proxy Support
+# Proxy Support (version 3)
+
+::: info This is version 3
+The current version is 4: see its [documentation](/guide/) and [what changes](/guide/upgrading).
+:::
+
 
 Unne CLI can route its server connection through HTTP or SOCKS5 proxies.
 

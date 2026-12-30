@@ -3,7 +3,7 @@
     <section class="wrapper">
         <Footer
           heading="Take control of your tunnel infrastructure"
-          subheading="Self-hosted, open source, and built for teams that need reliable tunnel access without third-party dependencies."
+          subheading="For teams that need tunnels without third parties."
           button-text="Get Started"
           button-link="/guide/"
         />

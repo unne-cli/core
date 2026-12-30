@@ -1,55 +1,74 @@
-# TCP Tunnels
+# Port Tunnels
 
-TCP tunnels forward raw TCP traffic, suitable for databases, SSH, game servers, and other non-HTTP protocols.
-
-## Quick Tunnel
+Databases, SSH, remote desktop and any other TCP service get a port on the server.
 
 ```bash
-# Expose local PostgreSQL
-unne tcp 5432 --remote-port 15432
+unne postgres
 ```
 
-This makes your local PostgreSQL available at `unne.site:15432`.
+```
+  tcp://app.example.com:20017  ->  localhost:5432
 
-## From Config
-
-```yaml
-tunnels:
-  - name: database
-    protocol: tcp
-    remote_port: 15432
-    upstream: localhost:5432
-
-  - name: ssh
-    protocol: tcp
-    remote_port: 2222
-    upstream: localhost:22
+  Ctrl+C to stop
 ```
 
-## Connecting to TCP Tunnels
+Connect to that host and port with the usual program:
 
 ```bash
-# PostgreSQL
-psql -h unne.site -p 15432 -U myuser mydb
-
-# SSH
-ssh -p 2222 user@unne.site
-
-# MySQL
-mysql -h unne.site -P 13306 -u root
+psql -h app.example.com -p 20017 -U myuser mydb
 ```
 
-## Differences from HTTP Tunnels
+## Types
 
-| Feature | HTTP | TCP |
-|---------|------|-----|
-| Routing | Subdomain-based | Port-based |
-| Request inspection | Full headers + body | Connection metadata only |
-| Warning page | Yes (configurable) | No |
-| Protocol parsing | HTTP-aware | Raw bytes |
+| Command | Usual local port | For |
+| --- | --- | --- |
+| `unne ssh` | 22 | This computer's SSH server |
+| `unne rdp` | 3389 | Windows remote desktop |
+| `unne postgres` | 5432 | PostgreSQL |
+| `unne mysql` | 3306 | MySQL and MariaDB |
+| `unne oracle` | 1521 | Oracle Database listener |
+| `unne redis` | 6379 | Redis |
+| `unne tcp <address>` | none | Anything else |
 
-## Port Range
+Add an address if the service is somewhere else:
 
-Remote ports must be between `1024` and `65535`. Ports below 1024 are reserved.
+```bash
+unne postgres 5433
+unne rdp 192.168.1.20:3389
+```
 
-If the requested port is already in use, you'll receive `STATUS_UNNE_PORT_UNAVAILABLE`.
+All of them pass bytes in the same way. The type is there so that an administrator can [allow it or not](/server/users#tunnel-types), and so that you can see what a tunnel is for.
+
+## Choosing the port
+
+```bash
+unne ssh --port 20022
+```
+
+The port must be in the server's range: 20000–29999 unless the administrator [changed it](/server/configuration). Without `--port` the server picks a free one. A saved tunnel asks for the same port again after a restart.
+
+## Connecting
+
+```bash
+ssh -p 20022 user@app.example.com
+mysql -h app.example.com -P 20017 -u myuser -p
+redis-cli -h app.example.com -p 20017
+```
+
+In Remote Desktop type `app.example.com:20017` as the computer.
+
+::: warning Anyone can reach the port
+Scanners find open ports within hours. Publish only services with a strong password or a key, and never a Redis or a database without a password.
+:::
+
+## Differences from HTTP tunnels
+
+| | HTTP | Port |
+| --- | --- | --- |
+| Address | Subdomain | Port of the server |
+| Encryption for the visitor | HTTPS by the server | Only what the service itself has |
+| List of requests | Yes | No |
+| Visitor's IP address | In `X-Forwarded-For` | Not passed on |
+| Warning page | If it is on | No |
+
+Between the server and your computer both kinds are encrypted.

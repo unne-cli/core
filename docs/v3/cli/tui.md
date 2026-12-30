@@ -1,4 +1,9 @@
-# TUI Dashboard
+# TUI Dashboard (version 3)
+
+::: info This is version 3
+The current version is 4: see its [documentation](/guide/) and [what changes](/guide/upgrading).
+:::
+
 
 Unne CLI includes a built-in terminal UI powered by [BubbleTea](https://github.com/charmbracelet/bubbletea).
 

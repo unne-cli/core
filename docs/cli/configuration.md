@@ -1,68 +1,38 @@
-# CLI Configuration
+# Files and Variables
 
-Unne CLI uses two configuration files that are merged together:
+`unne` has no configuration file to write. The sign-in and the saved tunnels are kept by the program itself.
 
-## Global Settings (`~/.unne/settings.yml`)
+## Folder
 
-Created by `unne setup`. Contains server connection info:
+| System | Folder |
+| --- | --- |
+| macOS | `~/Library/Application Support/UNNE` |
+| Windows | `%ProgramData%\UNNE` |
+| Linux | `~/.config/unne` |
 
-```yaml
-server: "unne.site"
-port: 8222
-authtoken: "your-auth-token"
-```
+| File | What is in it |
+| --- | --- |
+| `agent.json` | The sign-in and the saved tunnels. Don't edit it while the agent runs |
+| `agent.log` | The log of the service on macOS and Windows |
+| `agent.sock` | The [local API](/api/agent) on macOS and Linux |
 
-## Project Config (`unne.yml`)
+The folder is readable only by its user; on Windows, by the user who made it, administrators and the service. Copying it to another computer does not copy the sign-in. The saved tunnels do come along, and open after you sign in there.
 
-Place in your project root to define tunnels:
+## Variables
 
-```yaml
-version: "3"
+| Variable | |
+| --- | --- |
+| `UNNE_HOME` | Another folder instead of the usual one |
+| `UNNE_PIPE` | Another name for the pipe of the local API on Windows |
+| `UNNE_LOG` | How much the agent logs: `error`, `warn`, `info`, `debug` |
 
-# Override global settings (optional)
-# server: "unne.site"
-# port: 8222
-# authtoken: "your-auth-token"
-
-# Proxy for all connections (optional)
-# proxy:
-#   url: "socks5://127.0.0.1:1080"
-
-# GUI settings
-gui:
-  tui: true           # Enable terminal UI
-  webui: false        # Enable web inspector
-  webui_port: 4040    # Web inspector port
-
-# Skip browser warning page
-# skip_warning: true
-
-tunnels:
-  - name: web-app
-    protocol: http
-    subdomain: myapp        # optional, auto-generated if omitted
-    upstream: localhost:3000
-
-  - name: api
-    protocol: http
-    upstream: localhost:8080
-
-  - name: postgres
-    protocol: tcp
-    remote_port: 15432
-    upstream: localhost:5432
-```
-
-## Config Merging
-
-Settings are merged in this order (later overrides earlier):
-
-1. `~/.unne/settings.yml` (global defaults)
-2. `unne.yml` (project config)
-3. CLI flags (`--proxy`, `--subdomain`, etc.)
-
-## Using a Custom Config Path
+With different values of `UNNE_HOME` you can be signed in to two servers at once:
 
 ```bash
-unne start --config /path/to/custom.yml
+UNNE_HOME=~/unne-work unne login tunnels.example.org
+UNNE_HOME=~/unne-work unne http 3000
 ```
+
+## Network
+
+The computer needs an outgoing connection to the server's port for agents, usually 8443 or 443. No incoming port is needed. Connecting through a SOCKS5 or HTTP proxy is not supported.

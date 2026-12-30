@@ -1,4 +1,9 @@
-# Autostart (Background Service)
+# Autostart (Background Service) (version 3)
+
+::: info This is version 3
+The current version is 4: see its [documentation](/guide/) and [what changes](/guide/upgrading).
+:::
+
 
 Run Unne in the background so your tunnels come up as soon as the computer starts — no terminal needed.
 

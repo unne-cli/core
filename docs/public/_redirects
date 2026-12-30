@@ -1,0 +1,12 @@
+# Pages that exist only in the documentation of version 3.
+/cli/desktop /v3/cli/desktop 302
+/cli/autostart /v3/cli/autostart 302
+/cli/proxy /v3/cli/proxy 302
+/cli/tui /v3/cli/tui 302
+/cli/web-inspector /v3/cli/web-inspector 302
+/cli/changelog /v3/cli/changelog 302
+/server/setup /v3/server/setup 302
+/server/tokens /v3/server/tokens 302
+/server/limits /v3/server/limits 302
+/server/api /v3/server/api 302
+/server/changelog /v3/server/changelog 302

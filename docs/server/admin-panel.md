@@ -1,70 +1,54 @@
-# Admin Panel
+# Website
 
-The Admin Panel is a web-based dashboard for managing the Unne Server. It runs on the server alongside the tunnel services.
+One website serves administrators and clients. It is at the server's `public_url`, for example `https://app.example.com`. It speaks Russian, English and Uzbek and has a light and a dark look.
 
-## Enabling
+Press **Ctrl K** (**⌘ K** on a Mac) to find a tunnel, a client, an address or a page.
 
-In `config.yml`:
+## For everyone
 
-```yaml
-admin:
-  enabled: true
-  port: 4041
-  session_ttl: "24h"
-```
+| Page | |
+| --- | --- |
+| **My tunnels** | Open tunnels and tunnels saved on your computers, reserved addresses and [their protection](/server/addresses#protection). [Start a tunnel](/cli/remote-control) if the computer allows it |
+| **My devices** | Your computers, and the programs for download if the server [has them](/server/updates). Connect one with a code, revoke one you no longer use |
+| **Webhooks** | Your [webhooks](/server/webhooks) and the requests they took |
+| **Tunnel types** | What you may open, and what you can ask for |
+| **Account** | Your username, email, role, tunnel limit and types; language, light or dark look, password |
 
-Access at `http://your-server:4041`.
+## For administrators
 
-## Login
+| Page | |
+| --- | --- |
+| **Overview** | Open tunnels, devices online, today's traffic, the certificate and the server's version |
+| **Tunnels** | Everything that is open now. The list updates by itself. You can close a tunnel |
+| **Clients** | [People and what they may do](/server/users) |
+| **Addresses** | [Reserved subdomains and ports](/server/addresses) |
+| **Webhooks** | Webhooks of all clients |
+| **Access requests** | Clients asking for a tunnel type |
+| **Activity log** | Who changed what, newest first |
+| **Settings** | See below |
 
-Use the admin credentials created during `unns setup`. Only users with `role: admin` can access the panel.
+An administrator is also a client, with their own tunnels and devices.
 
-## Dashboard
+A tunnel closed by an administrator does not open again by itself. The client has to start it.
 
-The dashboard shows:
-- **Total users** — registered user count
-- **Active tunnels** — currently connected tunnels
-- **Traffic today** — total bytes transferred today
-- **Top users** — users ranked by traffic (30 days)
+## Settings
 
-## Users Page
+Changes apply at once.
 
-Manage all users with full CRUD:
-- Create users with roles and limits
-- Edit user settings (protocols, limits, quotas)
-- Enable/disable accounts
-- Delete users (cascades to tokens)
+| Setting | |
+| --- | --- |
+| Name | Shown on the sign-in page and in the page titles |
+| Main colour, gradient | The look of the website |
+| Password sign-in | When off, only administrators can use a password. Turn it off only when clients sign in with an [identity provider](/server/identity-provider) |
+| Tunnel types | Which types work on this server at all, and what a new client gets |
+| For new clients | Limits that are filled in when you add someone. Existing clients keep theirs |
+| Blocked names | Subdomains nobody can take, such as `mail` or `login`. An administrator can still reserve one for a client |
+| Notifications | [Who is told about events](/server/notifications) |
 
-## Tokens Page
+Domain, ports, certificate and identity provider are in [`server.toml`](/server/configuration).
 
-Per-user token management:
-- Generate new tokens with device names
-- View token status and last usage
-- Revoke tokens instantly
+## Signing in
 
-## Active Tunnels
+Use a username and a password, or [your identity provider](/server/identity-provider) if the server has one.
 
-Real-time view of all connected tunnels:
-- Endpoint (subdomain or port)
-- Protocol (HTTP/TCP)
-- Connected user
-- Connection duration
-- Traffic counters (bytes in/out)
-
-## Analytics
-
-Traffic statistics:
-- Per-user traffic breakdown
-- Daily/monthly aggregation
-- Top users by bandwidth
-
-## Security
-
-- Session-based authentication (HttpOnly cookies)
-- bcrypt password hashing
-- Admin-only access (`role: admin`)
-- Sessions expire after the configured TTL (default: 24h)
-
-::: warning
-The admin panel does not have built-in HTTPS. Use a reverse proxy (Nginx/Caddy) to add TLS encryption in production.
-:::
+A session lasts 14 days, or one day after a sign-in with the identity provider. A password has at least 10 characters. After 10 wrong passwords for one name from one IP address the server makes that address wait up to 15 minutes. Changing a password signs out the other browsers.

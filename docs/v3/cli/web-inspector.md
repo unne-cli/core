@@ -1,4 +1,9 @@
-# Web Inspector
+# Web Inspector (version 3)
+
+::: info This is version 3
+The current version is 4: see its [documentation](/guide/) and [what changes](/guide/upgrading).
+:::
+
 
 The Web Inspector provides a Chrome DevTools Network Console-style interface for monitoring tunnel traffic in your browser.
 

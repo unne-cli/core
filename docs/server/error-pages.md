@@ -1,52 +1,41 @@
-# Error Pages
+# Pages for Visitors
 
-Unne Server shows styled error pages to browser visitors when something goes wrong.
+When a tunnel cannot answer, the server shows the visitor a page of its own. It is in Russian or English, whichever the browser prefers, and in English for all other languages. It carries the server's name and colour from [**Settings**](/server/admin-panel). The texts cannot be changed.
 
-## Page Types
+## Warning page
 
-### Warning Page (200)
+Before the first visit to a tunnel a browser shows *You are opening someone else's site* with a **Go to the site** button. It protects people from pages that pretend to be something else.
 
-Shown on the first browser visit to a tunnel. Asks the visitor to confirm they want to proceed.
+It is shown only when a person opens a page in a browser. Programs, API calls and requests made by the page itself pass. After **Go to the site** the browser does not ask again at this address for 7 days.
 
-**Bypass options:**
-- Cookie `unne_confirmed_<subdomain>=1` (set automatically after confirming, lasts 24h)
-- Header `X-Unne-Skip-Warning: 1`
-- Non-browser User-Agent (API clients, curl, etc.)
-- Client flag `--skip-warning` (if user has `skip_warning` permission)
+- An administrator turns it on or off for each client. For new clients it is on.
+- A request with the header `X-Unne-Skip-Warning`, with any value, does not get it.
 
-### Not Found (404)
+A change applies when the tunnel is opened the next time.
 
-Shown when a subdomain has no active tunnel. Includes:
-- Error code `ERR_UNNE_404`
-- CLI command to fix the issue
-- Refresh button
+## Errors
 
-### Offline (502)
+Each page has a code at the bottom, so that a visitor can tell you what they saw.
 
-Shown when a tunnel is registered but the upstream is unreachable. This means:
-- The CLI client is connected to the server
-- But the local service is not running or not responding
+| Status | Code | Page | Why |
+| --- | --- | --- | --- |
+| 404 | `TUNNEL_NOT_FOUND` | *There is nothing at this address* | No tunnel is open here, and nobody has [reserved](/server/addresses) the address |
+| 404 | `TUNNEL_OFFLINE` | *The site is offline right now* | The address is reserved, but its tunnel is closed |
+| 404 | `TRAFFIC_LIMIT` | *The site is temporarily unavailable* | The address is reserved, and its owner has used up their traffic |
+| 502 | `TUNNEL_OFFLINE` | *The site is offline right now* | The tunnel is open, but the computer behind it did not answer |
+| 502 | `UPSTREAM_UNAVAILABLE` | *The service on that computer is not answering* | The computer is connected, but its local service is not running |
+| 401 | `PASSWORD_REQUIRED` | *Password needed* | The address is [protected](/server/addresses#protection) with a password |
+| 403 | `ACCESS_DENIED` | *No access* | The address is closed to the visitor's network |
+| 429 | `TOO_MANY_REQUESTS` | *Too many requests* | More requests than the address allows. Try again in a minute |
 
-### Generic Error
+When the local service is not running, the answer has the header `X-Unne-Error: upstream_unreachable`. Programs get one line of plain text instead of the page, such as `Nothing answers at localhost:3000 on this computer.`
 
-Shown for other errors with a custom error code and message.
+At a [webhook's](/server/webhooks) address:
 
-## Design
-
-All pages use a shadcn-inspired design:
-- Clean white background
-- Alert component with colored left border (red for errors, amber for warnings)
-- Lucide icons
-- Request ID badge for debugging
-- Responsive layout
-
-## Customization
-
-Error page templates are embedded in the server binary at `internal/server/pages/`. To customize:
-
-1. Fork the repository
-2. Edit the HTML templates in `internal/server/pages/`
-3. Modify styles in `internal/server/pages/base.css`
-4. Rebuild the server binary
-
-The CSS and HTML are embedded via Go's `embed.FS` — no external dependencies at runtime.
+| Status | Code | Why |
+| --- | --- | --- |
+| 404 | `WEBHOOK_NOT_FOUND` | There is no such webhook, or it is off |
+| 408 | `REQUEST_TIMEOUT` | The request took longer than 30 seconds to arrive |
+| 413 | `BODY_TOO_LONG` | Longer than 10 MB |
+| 429 | `TOO_MANY_REQUESTS` | More than 300 requests in a minute |
+| 500 | `SERVER_ERROR` | A fault on the server |

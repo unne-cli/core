@@ -10,14 +10,14 @@ type CommandCard = {
 
 const commandCards: CommandCard[] = [
   {
-    id: 'unix',
-    label: 'macOS / Linux',
-    command: 'curl -fsSL https://unne.site/cli/install | bash',
+    id: 'login',
+    label: 'Sign in once',
+    command: 'unne login app.example.com',
   },
   {
-    id: 'windows',
-    label: 'Windows (PowerShell)',
-    command: 'irm https://unne.site/cli/install.ps1 | iex',
+    id: 'http',
+    label: 'Publish port 3000',
+    command: 'unne http 3000 --subdomain shop',
   },
 ];
 
@@ -51,20 +51,20 @@ onBeforeUnmount(() => {
 
 <template>
   <section
-    class="wrapper border-t grid lg:grid-cols-[0.9fr_1.1fr] divide-y lg:divide-y-0 lg:divide-x"
+    class="wrapper border-t grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] divide-y lg:divide-y-0 lg:divide-x"
   >
     <div class="px-5 py-6 sm:p-10 flex flex-col gap-4 justify-center">
       <span class="text-grey text-xs font-mono uppercase tracking-wide">Getting started</span>
-      <h4>Install Unne CLI</h4>
+      <h4>Your first tunnel</h4>
       <p class="max-w-[28rem] text-pretty">
-        Install the CLI, open a new terminal, then run <code>unne http 3000</code> to create your first tunnel.
+        <a class="text-primary underline decoration-stroke underline-offset-4" href="/cli/installation">Install the CLI</a>, sign in to your server and publish a local port.
       </p>
       <p class="text-sm text-grey">
         Looking for the server? See the
-        <a class="text-primary underline decoration-stroke underline-offset-4" href="/server/">server docs</a>.
+        <a class="text-primary underline decoration-stroke underline-offset-4" href="/server/">server docs</a>. Using version 3? Its docs are <a class="text-primary underline decoration-stroke underline-offset-4" href="/v3/guide/">here</a>.
       </p>
     </div>
-    <div class="px-5 py-6 sm:p-10 grid gap-4">
+    <div class="px-5 py-6 sm:p-10 grid grid-cols-1 gap-4">
       <div
         v-for="card in commandCards"
         :key="card.id"
@@ -82,7 +82,7 @@ onBeforeUnmount(() => {
           <button
             type="button"
             class="shrink-0 inline-flex items-center gap-2 rounded-md border border-white/12 px-3 py-2 text-sm text-grey transition-colors hover:text-white hover:border-white/25"
-            :aria-label="`Copy ${card.label} install command`"
+            :aria-label="`Copy command: ${card.label}`"
             @click="copyCommand(card.id, card.command)"
           >
             <Icon
