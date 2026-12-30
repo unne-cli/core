@@ -1,0 +1,38 @@
+name: winget test
+on:
+  push:
+    branches: [code/project-thread-om4zm1]
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix: { package: [CLI, App] }
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          winget --version
+          winget settings --enable LocalManifestFiles
+          winget validate --manifest winget-test\${{ matrix.package }}
+          "validate: $LASTEXITCODE"
+      - run: |
+          winget install --manifest winget-test\${{ matrix.package }} --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
+          if ($LASTEXITCODE) { throw "install: $LASTEXITCODE" }
+      - if: always()
+        run: |
+          winget list UNNE --disable-interactivity --accept-source-agreements
+          Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* -EA 0 |
+            Where-Object DisplayName -match unne | Format-List DisplayName, DisplayVersion, Publisher, PSChildName, QuietUninstallString
+          Get-Service *unne* | Format-Table Name, Status, StartType
+          Get-Command unne -EA 0
+          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+          if ('${{ matrix.package }}' -eq 'CLI') { unne --version }
+      - run: |
+          winget uninstall --manifest winget-test\${{ matrix.package }} --silent --disable-interactivity
+          if ($LASTEXITCODE) { throw "uninstall: $LASTEXITCODE" }
+          Get-Service *unne* | Format-Table Name, Status
+          Test-Path "$env:ProgramFiles\UNNE"
