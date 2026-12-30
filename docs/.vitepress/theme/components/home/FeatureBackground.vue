@@ -8,7 +8,7 @@
           Save a tunnel in the background agent, and it opens every time the computer starts.
         </p>
         <ul class="checkmark-list">
-          <li>A system service on macOS, Windows and Linux</li>
+          <li>A system service on Windows, macOS and Linux</li>
           <li>Starts before anyone signs in</li>
           <li>Tries again for as long as it takes</li>
           <li>Keeps the address of each tunnel</li>

@@ -5,7 +5,7 @@ Version 4 is a rewrite. **Versions 3 and 4 do not talk to each other**: a versio
 Version 3 keeps working as it is, and [its documentation](/v3/guide/) stays here.
 
 ::: warning Stay on version 3 for now if you need
-- the desktop app on Linux, the `unne ui` page or the terminal dashboard;
+- the desktop app on macOS or Linux, the `unne ui` page or the terminal dashboard;
 - tunnels described in an `unne.yml` file;
 - a connection through a SOCKS5 or HTTP proxy;
 - the command line on Linux ARM or FreeBSD.

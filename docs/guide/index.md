@@ -10,7 +10,7 @@ These pages describe **version 4**. Version 3 has [its own documentation](/v3/gu
 | --- | --- |
 | **UNNE server** (`unns`) | Runs on a machine with a public IP address. It takes visitors, passes them to tunnels, and has a website for administrators and clients |
 | **UNNE CLI** (`unne`) | Runs on your computer, opens tunnels from a terminal, and can keep them open as a system service |
-| **UNNE app** | A separate [desktop app](/app/) for macOS and Windows |
+| **UNNE app** | A separate [desktop app](/app/) for Windows |
 
 ## How it works
 
@@ -38,7 +38,8 @@ More in [How it works](/guide/architecture).
 
 ## Not available yet
 
-The server does not get certificates by itself yet. [Give it one](/server/installation#_2-certificate).
+- The desktop app for macOS. The [command line](/cli/installation) works there.
+- Certificates that the server gets by itself. [Give it one](/server/installation#_2-certificate).
 
 ## Next
 

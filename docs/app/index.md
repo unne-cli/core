@@ -1,6 +1,6 @@
 # Desktop App
 
-The UNNE app opens tunnels without a terminal. It is a native app: SwiftUI on macOS, WinUI 3 on Windows. Its interface is in Russian for now.
+The UNNE app for Windows opens tunnels without a terminal. It is a native app, made with WinUI 3. Its interface is in Russian for now.
 
 It is a separate product from the [command line](/cli/), with its own installer. You can use either one or both.
 
@@ -9,21 +9,12 @@ It is a separate product from the [command line](/cli/), with its own installer.
 | System | Download |
 | --- | --- |
 | Windows 10 (1809) or newer, 64-bit | [UNNE-4.0.0-setup.exe](https://github.com/unne-cli/core/releases/download/v4.0.0/UNNE-4.0.0-setup.exe) |
-| macOS 14 or newer, Apple silicon and Intel | [unne-app-macos.tar.gz](https://github.com/unne-cli/core/releases/download/v4.0.0/unne-app-macos.tar.gz) |
 
-There is no app for Linux. Use the command line there.
-
-### Windows
+On macOS and Linux use the [command line](/cli/installation). An app for macOS comes in a later version.
 
 Run the installer. It asks for administrator rights, because it also installs the [background service](/cli/background).
 
 The installer is not signed, so Windows may show *Windows protected your PC*. Press **More info**, then **Run anyway**.
-
-### macOS
-
-Unpack the archive and move `UNNE.app` to **Applications**.
-
-macOS stops the app at the first start, because Apple has not checked it. Open **System Settings**, **Privacy & Security**, and press **Open Anyway** next to the message about UNNE.
 
 ## Sign in
 
@@ -37,7 +28,7 @@ It works like [`unne login`](/cli/sign-in).
 
 Choose the type, enter the local address, and a name if you want one of your own. All [types of the command line](/cli/#commands) are there. If you may not open a type, you can ask the administrator for it.
 
-A tunnel is saved. Closing the window does not close it: the app stays in the menu bar on macOS and next to the clock on Windows.
+A tunnel is saved. Closing the window does not close it: the app stays next to the clock.
 
 **Requests** shows the last 500 HTTP requests with headers and bodies, and can send one again.
 
@@ -45,14 +36,12 @@ A tunnel is saved. Closing the window does not close it: the app stays in the me
 
 | Setting | |
 | --- | --- |
-| Keep tunnels open after a restart | Installs the [background service](/cli/background). It starts with the computer, before anyone signs in. On Windows the installer does this already |
+| Keep tunnels open after a restart | The [background service](/cli/background). It starts with the computer, before anyone signs in. The installer sets it up |
 | Control tunnels from the website | [Off](/cli/remote-control) until you turn it on |
 | Open the app at sign-in | |
 | Tell about a lost connection | |
 | The `unne` command in the terminal | Adds the command line, with the same sign-in and tunnels |
 | Update automatically | Off until you turn it on. Needs the service |
-
-On macOS without the service, tunnels stay open when you quit the app, but not after a restart.
 
 ## Together with the command line
 
@@ -64,8 +53,7 @@ The app gets new versions from [your server](/server/updates). Open its settings
 
 ## Remove
 
-- **Windows**: **Settings**, **Apps**, **UNNE 4**. This removes the service too.
-- **macOS**: turn off **keep tunnels open after a restart** in the app's settings, quit the app and delete it from **Applications**.
+Open **Settings** in Windows, then **Apps**, and remove **UNNE 4**. This removes the service too.
 
 The sign-in and the saved tunnels stay in the [agent's folder](/cli/configuration#folder). Delete it as well if you don't need them.
 

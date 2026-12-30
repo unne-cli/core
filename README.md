@@ -22,7 +22,7 @@ This repository holds the documentation and the releases.
 
 ## Download
 
-[Version 4.0.0](https://github.com/unne-cli/core/releases/tag/v4.0.0): desktop app for macOS and Windows, command line and server for macOS, Windows and Linux.
+[Version 4.0.0](https://github.com/unne-cli/core/releases/tag/v4.0.0): desktop app for Windows, command line and server for Windows, macOS and Linux. An app for macOS comes in a later version.
 
 ## Documentation
 

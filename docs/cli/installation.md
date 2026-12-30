@@ -1,11 +1,11 @@
 # Installing the CLI
 
-Download the archive for your system and unpack it. For a window instead of a terminal there is the [desktop app](/app/).
+Download the archive for your system and unpack it. For a window instead of a terminal there is the [desktop app](/app/) for Windows.
 
 | Archive | System |
 | --- | --- |
-| [unne-macos.tar.gz](https://github.com/unne-cli/core/releases/download/v4.0.0/unne-macos.tar.gz) | macOS, Apple silicon and Intel |
 | [unne-windows.zip](https://github.com/unne-cli/core/releases/download/v4.0.0/unne-windows.zip) | Windows 10 or newer, 64-bit |
+| [unne-macos.tar.gz](https://github.com/unne-cli/core/releases/download/v4.0.0/unne-macos.tar.gz) | macOS, Apple silicon and Intel |
 | [unne-linux-x86_64.tar.gz](https://github.com/unne-cli/core/releases/download/v4.0.0/unne-linux-x86_64.tar.gz) | Linux x86_64, any distribution |
 
 The archive also holds `unns`, the server. You don't need it on a computer that only opens tunnels.
@@ -13,6 +13,10 @@ The archive also holds `unns`, the server. You don't need it on a computer that 
 ::: warning
 The install scripts at `unne.site/cli/install` and `unne.site/server/install` install version 3.
 :::
+
+## Windows
+
+Unpack `unne-windows.zip` and put `unne.exe` into a folder that is in `PATH`, or run it from its own folder as `.\unne`.
 
 ## macOS
 
@@ -32,10 +36,6 @@ sudo install -m 755 unne /usr/local/bin/unne
 tar -xzf unne-linux-x86_64.tar.gz
 sudo install -m 755 unne-linux-x86_64/unne /usr/local/bin/unne
 ```
-
-## Windows
-
-Unpack `unne-windows.zip` and put `unne.exe` into a folder that is in `PATH`, or run it from its own folder as `.\unne`.
 
 ## Check
 
