@@ -5,20 +5,38 @@ on:
 permissions:
   contents: read
 jobs:
-  setup:
+  app:
+    strategy:
+      fail-fast: false
+      matrix: { smartscreen: ["on", "off"] }
     runs-on: windows-2025
-    timeout-minutes: 8
+    timeout-minutes: 6
     defaults: { run: { shell: pwsh } }
     steps:
+      - uses: actions/checkout@v4
+      # winget marks what a local manifest names as a file from the internet, so an unsigned installer makes SmartScreen ask.
+      - if: matrix.smartscreen == 'off'
+        run: |
+          reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\System /v EnableSmartScreen /t REG_DWORD /d 0 /f
+          reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer /v SmartScreenEnabled /t REG_SZ /d Off /f
       - run: |
-          curl.exe -sSfLO https://github.com/unne-cli/core/releases/download/v4.0.1/UNNE-4.0.1-setup.exe
-          $t = Get-Date
-          $p = Start-Process .\UNNE-4.0.1-setup.exe '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG=setup.log' -PassThru
-          $done = $p.WaitForExit(100000)
-          "finished: $done, code: $($p.ExitCode), seconds: $(((Get-Date) - $t).TotalSeconds)"
-          Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'unne|setup|powershell|net|sc|icacls|is-' } | Format-Table ProcessId, ParentProcessId, Name, CommandLine -Wrap
-          Get-CimInstance Win32_Service | Where-Object Name -match unne | Format-List Name, State, StartMode, StartName, PathName
-          Get-Content setup.log -Tail 45
-          Get-ChildItem $env:ProgramData\UNNE -EA 0
-          Get-Content $env:ProgramData\UNNE\*.log -Tail 20 -EA 0
+          winget settings --enable LocalManifestFiles
+          $a = 'install --manifest winget-test\App --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --verbose-logs'
+          $p = Start-Process winget $a -PassThru -RedirectStandardOutput out.txt
+          $done = $p.WaitForExit(75000)
+          "MARK finished: $done, code: $($p.ExitCode)"
+          Get-Content out.txt | Where-Object { $_ -notmatch '%|KB|MB' }
+          Get-CimInstance Win32_Process | Where-Object Name -match 'unne|setup|smartscreen' | Format-Table ProcessId, ParentProcessId, Name, CommandLine -Wrap
+          Get-ChildItem "$env:LOCALAPPDATA\Packages\Microsoft.DesktopAppInstaller_*\LocalState\DiagOutputDir\*.log" | Sort-Object LastWriteTime | Select-Object -Last 1 | Get-Content | Select-String 'Motw|zone|Attachment|ShellExec|Starting:' 
+          if (-not $done) { exit 1 }
+          exit $p.ExitCode
+      - run: |
+          "MARK"
+          winget list --id '{7C1B6B0E-0C5E-4B7E-9C35-2E4B1D7A40F4}_is1' --accept-source-agreements --disable-interactivity | Where-Object { $_ -notmatch '%|KB|MB' }
+          Get-Service *unne* | Format-Table Name, Status, StartType
+          winget uninstall --manifest winget-test\App --silent --disable-interactivity
+          "uninstall: $LASTEXITCODE"
+          Start-Sleep 5
+          Get-Service *unne* | Format-Table Name, Status
+          "left: $(Test-Path "$env:ProgramFiles\UNNE")"
           exit 0
