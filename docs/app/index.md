@@ -14,6 +14,10 @@ On macOS and Linux use the [command line](/cli/installation). An app for macOS c
 
 The [release](https://github.com/unne-cli/core/releases/tag/v4.1.0) also has `checksums.txt` with the checksums of the installer and the archives.
 
+::: warning First install the Visual C++ Redistributable
+Versions 4.0.1 and 4.1.0 need the [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe). Many computers have it already. Without it the installer stops at starting the service and Windows says that `VCRUNTIME140.dll` was not found. If you see that, install it and run the UNNE installer again.
+:::
+
 Run the installer. It asks for administrator rights, because it also installs the [background service](/cli/background).
 
 The installer is not signed, so Windows may show *Windows protected your PC*. Press **More info**, then **Run anyway**.

@@ -18,6 +18,10 @@ The install scripts at `unne.site/cli/install` and `unne.site/server/install` in
 
 Unpack `unne-windows.zip` and put `unne.exe` into a folder that is in `PATH`, or run it from its own folder as `.\unne`.
 
+::: warning First install the Visual C++ Redistributable
+Versions 4.0.1 and 4.1.0 need the [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe). Many computers have it already. Without it `unne` does not start, and Windows says that `VCRUNTIME140.dll` was not found.
+:::
+
 ## macOS
 
 ```bash
