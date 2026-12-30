@@ -70,7 +70,7 @@ Needs no sign-in.
 ```json
 {
   "name": "UNNE",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "base_domain": "example.com",
   "tcp_host": "app.example.com",
   "agent_address": "app.example.com:8443",

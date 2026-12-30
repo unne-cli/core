@@ -1,6 +1,6 @@
 # Changelog
 
-Downloads: [version 4.0.0](https://github.com/unne-cli/core/releases/tag/v4.0.0), [all releases](https://github.com/unne-cli/core/releases).
+Downloads: [version 4.0.1](https://github.com/unne-cli/core/releases/tag/v4.0.1), [all releases](https://github.com/unne-cli/core/releases).
 
 ## Version 4
 

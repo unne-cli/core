@@ -16,7 +16,7 @@ Every change is written to the [activity log](#activity-log).
   "bytes_in_today": 162,
   "bytes_out_today": 1536,
   "started_at": "2026-12-29T20:41:18.704Z",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "certificate": {"source": "file", "expires_at": "2027-03-01T00:00:00.000Z"}
 }
 ```

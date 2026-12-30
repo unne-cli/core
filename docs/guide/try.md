@@ -2,7 +2,7 @@
 
 `unns dev` runs a complete server on your own computer. You need no domain, no certificate and no setup.
 
-1. Download the archive for your system ([Windows](https://github.com/unne-cli/core/releases/download/v4.0.0/unne-windows.zip), [macOS](https://github.com/unne-cli/core/releases/download/v4.0.0/unne-macos.tar.gz), [Linux](https://github.com/unne-cli/core/releases/download/v4.0.0/unne-linux-x86_64.tar.gz)), unpack it and open a terminal in its folder. It holds `unne`, `unns` and the website in `web`.
+1. Download the archive for your system ([Windows](https://github.com/unne-cli/core/releases/download/v4.0.1/unne-windows.zip), [macOS](https://github.com/unne-cli/core/releases/download/v4.0.1/unne-macos.tar.gz), [Linux](https://github.com/unne-cli/core/releases/download/v4.0.1/unne-linux-x86_64.tar.gz)), unpack it and open a terminal in its folder. It holds `unne`, `unns` and the website in `web`.
 
    On macOS allow the programs to run first:
 

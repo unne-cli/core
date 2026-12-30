@@ -8,11 +8,11 @@ It is a separate product from the [command line](/cli/), with its own installer.
 
 | System | Download |
 | --- | --- |
-| Windows 10 (1809) or newer, 64-bit | [UNNE-4.0.0-setup.exe](https://github.com/unne-cli/core/releases/download/v4.0.0/UNNE-4.0.0-setup.exe) |
+| Windows 10 (1809) or newer, 64-bit | [UNNE-4.0.1-setup.exe](https://github.com/unne-cli/core/releases/download/v4.0.1/UNNE-4.0.1-setup.exe) |
 
 On macOS and Linux use the [command line](/cli/installation). An app for macOS comes in a later version.
 
-The [release](https://github.com/unne-cli/core/releases/tag/v4.0.0) also has `checksums.txt` with the checksum of every file.
+The [release](https://github.com/unne-cli/core/releases/tag/v4.0.1) also has `checksums.txt` with the checksum of every file.
 
 Run the installer. It asks for administrator rights, because it also installs the [background service](/cli/background).
 
