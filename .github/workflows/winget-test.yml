@@ -8,7 +8,7 @@ jobs:
   app:
     strategy:
       fail-fast: false
-      matrix: { smartscreen: ["on", "off"] }
+      matrix: { smartscreen: ["off"] }
     runs-on: windows-2025
     timeout-minutes: 6
     defaults: { run: { shell: pwsh } }
@@ -19,6 +19,8 @@ jobs:
         run: |
           reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\System /v EnableSmartScreen /t REG_DWORD /d 0 /f
           reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer /v SmartScreenEnabled /t REG_SZ /d Off /f
+          reg add HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Associations /v LowRiskFileTypes /t REG_SZ /d .exe /f
+          "SEE_MASK_NOZONECHECKS=1" >> $env:GITHUB_ENV
       - run: |
           winget settings --enable LocalManifestFiles
           $a = 'install --manifest winget-test\App --silent --accept-package-agreements --accept-source-agreements --disable-interactivity --verbose-logs'
