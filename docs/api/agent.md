@@ -107,6 +107,7 @@ type TunnelSpec = {
   subdomain?: string | null     // null: the server picks one, and it is kept
   remote_port?: number | null   // the same
   host_header?: string | null   // "rewrite": the local address. Not for grpc
+  skip_warning?: ("browser" | "api")[] // who gets no warning page. Needs `warning_choice` in `account`
   enabled?: boolean             // true
 }
 

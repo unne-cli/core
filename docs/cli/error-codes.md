@@ -13,11 +13,15 @@
 | `tunnel_limit` | The account has too many open tunnels | Tries again every minute |
 | `traffic_limit` | The traffic for this period is used up | Tries again every minute |
 | `protocol_not_allowed` | The account may not open this type of tunnel | Tries again every minute |
+| `tunnels_off` | An administrator turned tunnels off for the account or the whole server | Tries again every minute |
+| `warning_required` | The account may not leave out the [warning page](/cli/http-tunnels#without-the-warning-page) | Tries again every minute. Start the tunnel without `--skip-warning` |
 | `address_in_use` | Another device uses the address | Tries again every 5 seconds |
 | `address_reserved` | The address is reserved for someone else | Tries again every minute |
+| `address_not_allowed` | The account may use only [reserved addresses](/server/users#own-addresses) and those that the server picks | Tries again every minute. Leave out `--subdomain` or `--port` |
 | `address_invalid` | Not a valid name, or a port outside the server's range | Stops. Choose another address |
 | `no_free_address` | The server has no free port left | Tries again every 30 seconds |
 | `displaced` | This computer opened the same address again elsewhere | Stops |
+| `session_expired` | The tunnel was open as long as the [account allows](/server/users#limits) | Stops. Start it again with `unne start` |
 | `closed_by_admin` | The tunnel was closed on the website | Stops. Start it again with `unne start` |
 | `unsupported_protocol` | The server does not support this version | Tries again every 10 minutes. Update `unne` or the server |
 | `shutting_down` | The server is restarting | Tries again after a second |

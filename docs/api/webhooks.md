@@ -13,6 +13,8 @@ How they work is described in [Webhooks](/server/webhooks). The same requests ex
 | `PATCH /me/webhooks/{id}`<br>`PATCH /admin/webhooks/{id}` | Change it. The address stays |
 | `DELETE /me/webhooks/{id}`<br>`DELETE /admin/webhooks/{id}` | Delete it with the requests it kept. 204 |
 
+While [webhooks are off](/server/users#services) for the user, all of `/me/webhooks` gets 403. An administrator still sees, changes and deletes them, but adding one and sending a request to the tunnel get 409.
+
 ## Fields
 
 | Field | Default | |

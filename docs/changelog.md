@@ -1,6 +1,18 @@
 # Changelog
 
-Downloads: [version 4.0.1](https://github.com/unne-cli/core/releases/tag/v4.0.1), [all releases](https://github.com/unne-cli/core/releases).
+Downloads: [version 4.1.0](https://github.com/unne-cli/core/releases/tag/v4.1.0), [all releases](https://github.com/unne-cli/core/releases).
+
+## Version 4.1.0
+
+- **Tunnels and webhooks have a switch each**, for the [whole server](/server/admin-panel#settings) and for [one client](/server/users#services).
+- **A tunnel without the warning page**, if the administrator [lets the client choose](/server/users#limits): `unne http 3000 --skip-warning all`.
+- **Running time of a tunnel** can be limited, and own [subdomains and ports](/server/users#own-addresses) can be forbidden.
+- **[New addresses](/server/addresses#addresses-that-the-server-makes-up)**: four formats for names that the server makes up, and addresses reserved for every new client.
+- **Traffic limit for a quarter**, besides a day and a month.
+- **Pages for visitors in Uzbek** too, and a [default language](/server/admin-panel#settings) for browsers that ask for another one. It is Russian until you change it; before, it was English.
+- **Forms on the website say what to correct** when they cannot be saved.
+
+Update the server first. `--skip-warning` also needs version 4.1.0 on the computer.
 
 ## Version 4
 
@@ -12,7 +24,7 @@ A rewrite of the server, the command line and the desktop app. It does not work 
 - **System service** on Windows, macOS and Linux that starts with the computer, before anyone signs in.
 - **Webhooks** that are answered and kept while your computer is off.
 - **Tunnels from the website**, if the computer allows it.
-- **Pages for visitors** in Russian and English, with the name and colour of your server.
+- **Pages for visitors** in the language of the browser, with the name and colour of your server.
 - **Address protection**: a password, a list of networks, a request limit.
 - **Sign-in with an identity provider** through OpenID Connect.
 - **Notifications** in Telegram or at your own address.

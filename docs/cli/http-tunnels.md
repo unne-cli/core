@@ -6,7 +6,7 @@ Websites, APIs, [WebSocket](#websocket), [GraphQL](#graphql), [gRPC](#grpc) and 
 unne http 3000
 ```
 
-The server picks a random name, and your site opens at an address such as `https://k3x9m2ab.example.com`. The terminal shows the address and then every request:
+The server makes up a name, and your site opens at an address such as `https://k3x9m2ab.example.com`. The terminal shows the address and then every request:
 
 ```
   https://k3x9m2ab.example.com  ->  localhost:3000
@@ -24,6 +24,24 @@ unne http 3000 --subdomain shop
 ```
 
 A name has 1 to 63 characters: `a–z`, `0–9` and dashes inside. If another device uses it now, `unne` says so and keeps trying. If the name is [reserved](/server/addresses) for someone else, you cannot take it.
+
+An administrator can allow you [only reserved names](/server/users#own-addresses) and those that the server makes up.
+
+## Without the warning page
+
+Before the first visit a browser may show a [warning page](/server/error-pages#warning-page). If the administrator [lets you choose](/server/users#limits), you can leave it out for a tunnel:
+
+```bash
+unne http 3000 --skip-warning all
+```
+
+| Value | Who does not see the page |
+| --- | --- |
+| `browser` | People who open the address in a browser |
+| `api` | Requests that the code of a web page makes |
+| `all` | Both |
+
+Ordinary programs, servers and `curl` never see it. Without the right the tunnel is refused with `warning_required`. If the right is taken back later, an open tunnel stays open and shows the page again.
 
 ## Host header
 
@@ -100,4 +118,4 @@ unne kubernetes --subdomain cluster    # https://localhost:6443
 ## Good to know
 
 - Bodies of any size are streamed. A reverse proxy in front of the server may have a limit of its own.
-- Before the first visit a browser may show a [warning page](/server/error-pages#warning-page).
+- An administrator can limit how long a tunnel [stays open](/server/users#limits). Then start it again.

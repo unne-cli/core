@@ -90,8 +90,9 @@ Save a tunnel on that computer and open it.
 | `name` | Up to 64 characters. If the computer has a tunnel with this name, it adds a number |
 | `subdomain` | For types with a [subdomain](/api/objects#tunnel-types). Without it the server picks one |
 | `remote_port` | For the other types. The same |
+| `skip_warning` | For types with a subdomain: a list of `browser` and `api`, who gets no [warning page](/cli/http-tunnels#without-the-warning-page). Needs `warning_choice` in the [User](/api/objects#user), else 422 |
 
-Returns 202 and a [Command](/api/objects#command). A 409 with `field` means that the address is taken.
+Returns 202 and a [Command](/api/objects#command). A 409 with `field` means that the address is taken. A 422 for `subdomain` or `remote_port` can also mean that the user may not choose addresses. While [tunnels are off](/server/users#services), adding and starting get 403.
 
 ### Other commands
 
