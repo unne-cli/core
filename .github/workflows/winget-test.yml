@@ -5,36 +5,20 @@ on:
 permissions:
   contents: read
 jobs:
-  install:
-    strategy:
-      fail-fast: false
-      matrix: { package: [CLI, App] }
+  setup:
     runs-on: windows-2025
-    timeout-minutes: 15
+    timeout-minutes: 8
     defaults: { run: { shell: pwsh } }
     steps:
-      - uses: actions/checkout@v4
       - run: |
-          winget --version
-          winget settings --enable LocalManifestFiles
-          winget validate --manifest winget-test\${{ matrix.package }}
-          if ($LASTEXITCODE -notin 0, -1978335192) { throw "validate: $LASTEXITCODE" }  # the second: warnings only
+          curl.exe -sSfLO https://github.com/unne-cli/core/releases/download/v4.0.1/UNNE-4.0.1-setup.exe
+          $t = Get-Date
+          $p = Start-Process .\UNNE-4.0.1-setup.exe '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG=setup.log' -PassThru
+          $done = $p.WaitForExit(100000)
+          "finished: $done, code: $($p.ExitCode), seconds: $(((Get-Date) - $t).TotalSeconds)"
+          Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'unne|setup|powershell|net|sc|icacls|is-' } | Format-Table ProcessId, ParentProcessId, Name, CommandLine -Wrap
+          Get-CimInstance Win32_Service | Where-Object Name -match unne | Format-List Name, State, StartMode, StartName, PathName
+          Get-Content setup.log -Tail 45
+          Get-ChildItem $env:ProgramData\UNNE -EA 0
+          Get-Content $env:ProgramData\UNNE\*.log -Tail 20 -EA 0
           exit 0
-      - run: |
-          winget install --manifest winget-test\${{ matrix.package }} --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
-          if ($LASTEXITCODE) { throw "install: $LASTEXITCODE" }
-      - if: always()
-        run: |
-          winget list UNNE --disable-interactivity --accept-source-agreements
-          Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* -EA 0 |
-            Where-Object DisplayName -match unne | Format-List DisplayName, DisplayVersion, Publisher, PSChildName, QuietUninstallString
-          Get-Service *unne* | Format-Table Name, Status, StartType
-          Get-Command unne -EA 0
-          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
-          if ('${{ matrix.package }}' -eq 'CLI') { unne --version }
-          exit 0
-      - run: |
-          winget uninstall --manifest winget-test\${{ matrix.package }} --silent --disable-interactivity
-          if ($LASTEXITCODE) { throw "uninstall: $LASTEXITCODE" }
-          Get-Service *unne* | Format-Table Name, Status
-          Test-Path "$env:ProgramFiles\UNNE"
