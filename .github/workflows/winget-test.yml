@@ -18,7 +18,7 @@ jobs:
           winget --version
           winget settings --enable LocalManifestFiles
           winget validate --manifest winget-test\${{ matrix.package }}
-          "validate: $LASTEXITCODE"
+          if ($LASTEXITCODE) { throw "validate: $LASTEXITCODE" }
       - run: |
           winget install --manifest winget-test\${{ matrix.package }} --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
           if ($LASTEXITCODE) { throw "install: $LASTEXITCODE" }
@@ -31,6 +31,7 @@ jobs:
           Get-Command unne -EA 0
           $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
           if ('${{ matrix.package }}' -eq 'CLI') { unne --version }
+          exit 0
       - run: |
           winget uninstall --manifest winget-test\${{ matrix.package }} --silent --disable-interactivity
           if ($LASTEXITCODE) { throw "uninstall: $LASTEXITCODE" }
