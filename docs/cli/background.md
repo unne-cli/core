@@ -79,7 +79,7 @@ The service can also [update UNNE](/cli/installation#updating) without asking fo
 
 ## Removing the service
 
-On a Windows computer with the [desktop app](/app/) don't do this: the service belongs to the app. Remove the app instead.
+On a Windows computer with the [desktop app](/app/) don't do this: the service belongs to the app. Remove the app instead. From version 4.1.1 a separate `unne` refuses to install or remove the service there. Versions 4.0.1 and 4.1.0 do not refuse, and can damage the app: if that happened, run its installer again.
 
 ```bash
 unne service uninstall
