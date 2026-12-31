@@ -8,7 +8,7 @@ A tunnel started in a terminal closes with it. The background agent keeps tunnel
 unne service install
 ```
 
-On macOS and Linux run it **without** `sudo`: it asks for the password itself. On Windows use a terminal opened as administrator.
+On macOS and Linux run it **without** `sudo`: it asks for the password itself. On Windows use a terminal opened as administrator. With the [desktop app](/app/) skip this step, because the app has installed the service.
 
 | System | Service | Runs as |
 | --- | --- | --- |

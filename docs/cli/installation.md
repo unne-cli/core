@@ -4,9 +4,9 @@ Download the archive for your system and unpack it. For a window instead of a te
 
 | Archive | System |
 | --- | --- |
-| [unne-windows.zip](https://github.com/unne-cli/core/releases/download/v4.1.0/unne-windows.zip) | Windows 10 or newer, 64-bit |
-| [unne-macos.tar.gz](https://github.com/unne-cli/core/releases/download/v4.1.0/unne-macos.tar.gz) | macOS, Apple silicon and Intel |
-| [unne-linux-x86_64.tar.gz](https://github.com/unne-cli/core/releases/download/v4.1.0/unne-linux-x86_64.tar.gz) | Linux x86_64, any distribution |
+| [unne-windows.zip](https://github.com/unne-cli/core/releases/download/v4.1.1/unne-windows.zip) | Windows 10 or newer, 64-bit |
+| [unne-macos.tar.gz](https://github.com/unne-cli/core/releases/download/v4.1.0/unne-macos.tar.gz) | macOS, Apple silicon and Intel. Version 4.1.0 is the newest |
+| [unne-linux-x86_64.tar.gz](https://github.com/unne-cli/core/releases/download/v4.1.1/unne-linux-x86_64.tar.gz) | Linux x86_64, any distribution |
 
 The archive also holds `unns`, the server. You don't need it on a computer that only opens tunnels.
 
@@ -16,10 +16,16 @@ The install scripts at `unne.site/cli/install` and `unne.site/server/install` in
 
 ## Windows
 
-Unpack `unne-windows.zip` and put `unne.exe` into a folder that is in `PATH`, or run it from its own folder as `.\unne`.
+1. Unpack `unne-windows.zip` and put `unne.exe` into a folder of its own, for example `C:\Tools\unne`.
+2. Open **Edit environment variables for your account** from the Start menu, choose **Path**, then **Edit** and **New**, and add that folder.
+3. Open a new terminal.
 
-::: warning First install the Visual C++ Redistributable
-Versions 4.0.1 and 4.1.0 need the [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe). Many computers have it already. Without it `unne` does not start, and Windows says that `VCRUNTIME140.dll` was not found.
+You can also run it from its own folder as `.\unne`.
+
+If the [desktop app](/app/) is on the same computer, the command works with it: they share the sign-in, the tunnels and the service. Up to version 4.1.0 the app could add the command itself. Newer versions don't, and an update of the app removes the one it added.
+
+::: tip Versions 4.0.1 and 4.1.0
+They need the [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe). Without it Windows says that `VCRUNTIME140.dll` was not found. Newer versions need nothing else.
 :::
 
 ## macOS
@@ -60,6 +66,8 @@ unne update --check    # only look
 
 If the [background service](/cli/background) is installed, no password is needed. Otherwise `unne` asks for an administrator's rights; on Windows run `unne update` in a terminal opened as administrator. Tunnels are away for a few seconds and come back at the same addresses. If the new version does not start, the old one is put back.
 
+On a Windows computer with the [desktop app](/app/) this updates the app and its service. Replace a separate `unne.exe` with the new one yourself.
+
 ### Automatic updates
 
 They are **off** until you turn them on, on each computer. They need the background service:
@@ -78,9 +86,13 @@ If the server offers no updates, replace the program with the new one. If the ba
 unne service install
 ```
 
+With the desktop app leave this step out: the app brings the service.
+
 The sign-in and the saved tunnels stay.
 
 ## Removing
+
+If the desktop app is on the same computer, only delete the program: the service and the sign-in belong to the app as well. Otherwise:
 
 ```bash
 unne service uninstall

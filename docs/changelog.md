@@ -1,6 +1,13 @@
 # Changelog
 
-Downloads: [version 4.1.0](https://github.com/unne-cli/core/releases/tag/v4.1.0), [all releases](https://github.com/unne-cli/core/releases).
+Downloads: [version 4.1.1](https://github.com/unne-cli/core/releases/tag/v4.1.1), [all releases](https://github.com/unne-cli/core/releases).
+
+## Version 4.1.1
+
+For Windows and Linux. On macOS [version 4.1.0](/cli/installation) stays the newest.
+
+- **Windows without the Visual C++ Redistributable**: the app and the command line work there. Before, the service did not start and Windows said that `VCRUNTIME140.dll` was not found.
+- **The Windows app no longer brings the `unne` command** for the terminal. An update removes the one that the app added. If you use it, [install it separately](/cli/installation#windows): it works with the app and its account.
 
 ## Version 4.1.0
 

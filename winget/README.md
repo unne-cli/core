@@ -16,19 +16,19 @@ passed the automatic checks, but were closed because there was no privacy policy
 3. Write the manifests from the published files:
 
    ```bash
-   winget/make.py 4.1.0 <folder with unne-windows.zip and UNNE-4.1.0-setup.exe>
+   winget/make.py 4.1.1 <folder with unne-windows.zip and UNNE-4.1.1-setup.exe>
    ```
 
 4. On Windows, for each package:
 
    ```powershell
-   winget validate --manifest winget\manifests\u\Unne\CLI\4.1.0
+   winget validate --manifest winget\manifests\u\Unne\CLI\4.1.1
    winget settings --enable LocalManifestFiles   # once, as administrator
-   winget install --manifest winget\manifests\u\Unne\CLI\4.1.0
+   winget install --manifest winget\manifests\u\Unne\CLI\4.1.1
    ```
 
    Also try `winget uninstall`.
-5. Open one pull request per package to microsoft/winget-pkgs, named `New package: Unne.CLI version 4.1.0`.
+5. Open one pull request per package to microsoft/winget-pkgs, named `New package: Unne.CLI version 4.1.1`.
    Answer moderators within a few days: a silent pull request is closed automatically.
 
 The files under `manifests` up to 3.2.3 are the old submissions.

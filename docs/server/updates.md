@@ -4,10 +4,10 @@ Computers don't ask the internet for a new version of UNNE. They ask **your serv
 
 ## Hand out a release
 
-The [release](https://github.com/unne-cli/core/releases/tag/v4.1.0) has a file `unne-updates.tar`. It holds a folder `updates` with the programs for all systems and their signature. Put the folder into the server's data folder, as root:
+The [release](https://github.com/unne-cli/core/releases/tag/v4.1.1) has a file `unne-updates.tar`. It holds a folder `updates` with the programs and their signature. Put the folder into the server's data folder, as root:
 
 ```bash
-curl -fLO https://github.com/unne-cli/core/releases/download/v4.1.0/unne-updates.tar
+curl -fLO https://github.com/unne-cli/core/releases/download/v4.1.1/unne-updates.tar
 tar -xf unne-updates.tar -C /root
 chown -R unne4: /root/updates
 rm -rf /var/lib/unne4/updates
