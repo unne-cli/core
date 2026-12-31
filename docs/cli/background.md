@@ -79,6 +79,8 @@ The service can also [update UNNE](/cli/installation#updating) without asking fo
 
 ## Removing the service
 
+On a Windows computer with the [desktop app](/app/) don't do this: the service belongs to the app. Remove the app instead.
+
 ```bash
 unne service uninstall
 ```
