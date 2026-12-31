@@ -2,7 +2,7 @@
 
 `unns dev` runs a complete server on your own computer. You need no domain, no certificate and no setup.
 
-1. Download the archive for your system ([Windows](https://github.com/unne-cli/core/releases/download/v4.1.0/unne-windows.zip), [macOS](https://github.com/unne-cli/core/releases/download/v4.1.0/unne-macos.tar.gz), [Linux](https://github.com/unne-cli/core/releases/download/v4.1.0/unne-linux-x86_64.tar.gz)), unpack it and open a terminal in its folder. It holds `unne`, `unns` and the website in `web`.
+1. Download the archive for your system ([Windows](https://github.com/unne-cli/core/releases/download/v4.1.1/unne-windows.zip), [macOS](https://github.com/unne-cli/core/releases/download/v4.1.0/unne-macos.tar.gz), [Linux](https://github.com/unne-cli/core/releases/download/v4.1.1/unne-linux-x86_64.tar.gz)), unpack it and open a terminal in its folder. It holds `unne`, `unns` and the website in `web`.
 
    On macOS allow the programs to run first:
 
@@ -10,7 +10,7 @@
    xattr -c unne unns && chmod +x unne unns
    ```
 
-   On Windows write `.\unne` and `.\unns` instead of `./unne` and `./unns`. If Windows says that `VCRUNTIME140.dll` was not found, install the [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe).
+   On Windows write `.\unne` and `.\unns` instead of `./unne` and `./unns`.
 
 2. Start the server and leave this window open:
 

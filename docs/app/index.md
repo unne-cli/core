@@ -8,15 +8,11 @@ It is a separate product from the [command line](/cli/), with its own installer.
 
 | System | Download |
 | --- | --- |
-| Windows 10 (1809) or newer, 64-bit | [UNNE-4.1.0-setup.exe](https://github.com/unne-cli/core/releases/download/v4.1.0/UNNE-4.1.0-setup.exe) |
+| Windows 10 (1809) or newer, 64-bit | [UNNE-4.1.1-setup.exe](https://github.com/unne-cli/core/releases/download/v4.1.1/UNNE-4.1.1-setup.exe) |
 
 On macOS and Linux use the [command line](/cli/installation). An app for macOS comes in a later version.
 
-The [release](https://github.com/unne-cli/core/releases/tag/v4.1.0) also has `checksums.txt` with the checksums of the installer and the archives.
-
-::: warning First install the Visual C++ Redistributable
-Versions 4.0.1 and 4.1.0 need the [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe). Many computers have it already. Without it the installer stops at starting the service and Windows says that `VCRUNTIME140.dll` was not found. If you see that, install it and run the UNNE installer again.
-:::
+The [release](https://github.com/unne-cli/core/releases/tag/v4.1.1) also has `checksums.txt` with the checksums of the installer and the archives.
 
 Run the installer. It asks for administrator rights, because it also installs the [background service](/cli/background).
 
@@ -48,12 +44,13 @@ If the administrator lets you, you can open a website [without the warning page]
 | Control tunnels from the website | [Off](/cli/remote-control) until you turn it on |
 | Open the app at sign-in | |
 | Tell about a lost connection | |
-| The `unne` command in the terminal | Adds the command line, with the same sign-in and tunnels |
 | Update automatically | Off until you turn it on. Needs the service |
 
 ## Together with the command line
 
-The app and `unne` on one computer use the same background agent. They share the sign-in and the saved tunnels, and count as **one device**.
+The app does not bring the `unne` command. [Install it separately](/cli/installation#windows) if you want it. Up to version 4.1.0 the app could add it; an update to a newer version removes that one.
+
+The app and `unne` on one computer use the same background agent. They share the sign-in and the saved tunnels, and count as **one device**. The app has installed the service already, so don't run `unne service install`.
 
 ## Updates
 
@@ -63,7 +60,7 @@ If the server offers no updates, download the new installer and run it. The sign
 
 ## Remove
 
-Open **Settings** in Windows, then **Apps**, and remove **UNNE 4**. This removes the app, the service, the `unne` command that the app added and everything else it set up.
+Open **Settings** in Windows, then **Apps**, and remove **UNNE 4**. This removes the app, the service and everything else it set up. An `unne` command that you installed separately stays.
 
 The uninstaller asks whether to remove the sign-in and the list of tunnels on this computer too. Choose **No** if you are going to install UNNE again: everything will then be as it was.
 
