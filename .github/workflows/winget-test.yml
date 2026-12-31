@@ -1,4 +1,4 @@
-name: winget test
+name: winget catalogue test
 on:
   push:
     branches: [code/project-thread-om4zm1]
