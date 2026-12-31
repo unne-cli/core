@@ -28,13 +28,6 @@ TAGS = """Tags:
 ReleaseNotesUrl: https://unne.site/changelog
 """
 
-# unne.exe up to 4.1.0 needs VCRUNTIME140.dll, which a clean Windows does not have. Without it the installer of the app
-# waits for an answer to "VCRUNTIME140.dll was not found". Take this away once unne.exe is built with +crt-static.
-RUNTIME = """Dependencies:
-  PackageDependencies:
-    - PackageIdentifier: Microsoft.VCRedist.2015+.x64
-"""
-
 PACKAGES = {
     "CLI": {
         "file": "unne-windows.zip",
@@ -93,7 +86,7 @@ for name, package in PACKAGES.items():
 
     write("", "version", "DefaultLocale: en-US\n")
     write(".locale.en-US", "defaultLocale", "PackageLocale: en-US\n" + LOCALE + package["locale"] + TAGS)
-    write(".installer", "installer", package["installer"] + RUNTIME + f"""ReleaseDate: {today}
+    write(".installer", "installer", package["installer"] + f"""ReleaseDate: {today}
 Installers:
   - Architecture: x64
     InstallerUrl: https://github.com/unne-cli/core/releases/download/v{version}/{package["file"]}
