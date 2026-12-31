@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes the winget manifests of a version 4 release.
 
-    winget/make.py 4.1.1 <folder with unne-windows.zip and UNNE-4.1.1-setup.exe>
+    winget/make.py 4.1.0 <folder with unne-windows.zip and UNNE-4.1.0-setup.exe>
 
 The files must be the very ones that are published: their hashes go into the manifests.
 """
@@ -29,11 +29,11 @@ ReleaseNotesUrl: https://unne.site/changelog
 """
 
 # unne.exe up to 4.1.0 needs VCRUNTIME140.dll, which a clean Windows does not have. Without it the installer of the app
-# waits for an answer to "VCRUNTIME140.dll was not found". Later versions carry the runtime themselves.
+# waits for an answer to "VCRUNTIME140.dll was not found". Take this away once unne.exe is built with +crt-static.
 RUNTIME = """Dependencies:
   PackageDependencies:
     - PackageIdentifier: Microsoft.VCRedist.2015+.x64
-""" if version in ("4.0.1", "4.1.0") else ""
+"""
 
 PACKAGES = {
     "CLI": {

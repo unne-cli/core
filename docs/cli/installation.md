@@ -16,6 +16,14 @@ The install scripts at `unne.site/cli/install` and `unne.site/server/install` in
 
 ## Windows
 
+```powershell
+winget install Unne.CLI
+```
+
+Then open a new terminal. A new version can come to winget a little later than to this page. To update, run `winget upgrade Unne.CLI`.
+
+### Without winget
+
 1. Unpack `unne-windows.zip` and put `unne.exe` into a folder of its own, for example `C:\Tools\unne`.
 2. Open **Edit environment variables for your account** from the Start menu, choose **Path**, then **Edit** and **New**, and add that folder.
 3. Open a new terminal.
@@ -25,7 +33,7 @@ You can also run it from its own folder as `.\unne`.
 If the [desktop app](/app/) is on the same computer, the command works with it: they share the sign-in, the tunnels and the service. Up to version 4.1.0 the app could add the command itself. Newer versions don't, and an update of the app removes the one it added.
 
 ::: tip Versions 4.0.1 and 4.1.0
-They need the [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe). Without it Windows says that `VCRUNTIME140.dll` was not found. Newer versions need nothing else.
+winget installs what they need by itself. If you unpacked the archive, they need the [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe). Without it Windows says that `VCRUNTIME140.dll` was not found. Newer versions need nothing else.
 :::
 
 ## macOS
@@ -66,7 +74,7 @@ unne update --check    # only look
 
 If the [background service](/cli/background) is installed, no password is needed. Otherwise `unne` asks for an administrator's rights; on Windows run `unne update` in a terminal opened as administrator. Tunnels are away for a few seconds and come back at the same addresses. If the new version does not start, the old one is put back.
 
-On a Windows computer with the [desktop app](/app/) this updates the app and its service. Replace a separate `unne.exe` with the new one yourself.
+On a Windows computer with the [desktop app](/app/) this updates the app and its service. Update a separate `unne` with winget, or replace `unne.exe` yourself.
 
 ### Automatic updates
 
